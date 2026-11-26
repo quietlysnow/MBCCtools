@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用指南 — MBCCtools</title>
+<meta name="description" content="MBCCtools 使用指南：环境准备、下载安装、连接模拟器、17 个任务说明、抽卡记录采集、更新方式与故障排查。">
+<link rel="canonical" href="https://mbcctools.xyz/guide.html">
+<meta name="theme-color" content="#07080b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBCCtools">
+<meta property="og:title" content="使用指南 — MBCCtools">
+<meta property="og:description" content="MBCCtools 使用指南：环境准备、下载安装、连接模拟器、17 个任务说明、抽卡记录采集、更新方式与故障排查。">
+<meta property="og:url" content="https://mbcctools.xyz/guide.html">
+<meta property="og:image" content="https://mbcctools.xyz/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<div class="bg-field" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="MBCCtools 首页">
+      <img src="assets/img/logo-256.png" width="34" height="34" alt="MBCCtools 标志">
+      <span>MBCCtools<small>PATH TO NOWHERE ASSISTANT</small></span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="guide.html" aria-current="page">使用指南</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="faq.html">常见问题</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm gh-link" href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53v-1.9c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.58 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 0 1 5.54 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.02.75 2.06v3.05c0 .29.2.64.76.53a10.99 10.99 0 0 0 7.51-10.44C23.01 5.24 18.27.5 12 .5Z"/></svg><span class="gh-stars" data-gh-stars>56</span>
+      </a>
+      <a class="btn btn--primary btn--sm btn--download" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg><span>下载</span></a>
+    </div>
+    <button class="nav__burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">首页</a>
+  <a href="guide.html">使用指南</a>
+  <a href="changelog.html">更新日志</a>
+  <a href="faq.html">常见问题</a>
+  <a href="download.html">下载安装</a>
+  <a class="btn btn--primary" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>下载最新版</a>
+</div>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">首页</a> / 使用指南</p>
+    <h1>从零到跑完日常</h1>
+    <p>这份指南按第一次使用的顺序写：先准备环境，再接设备，然后逐项了解任务。遇到问题直接跳到「故障排查」。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="prose">
+        <h2 id="prepare">环境准备</h2>
+        <p>MBCCtools 需要一台能跑模拟器的电脑。推荐配置与要求：</p>
+        <ul>
+          <li><strong>系统</strong>：Windows 10 / 11（64 位）。macOS 有发布包，但作者没有 macOS 环境，未实测。</li>
+          <li><strong>模拟器</strong>：任意支持 ADB 的安卓模拟器。项目在 <strong>MuMu 模拟器 5</strong> 上开发。</li>
+          <li><strong>分辨率</strong>：<strong>1280×720（240 DPI）</strong> 兼容性最佳。</li>
+          <li><strong>运行库</strong>：<a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ Redistributable</a>、<a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10.0</a>。</li>
+        </ul>
+        <blockquote><p>不需要安装 Python，也不需要跑 <code>install.py</code>。发布包自带便携解释器与 MaaFramework 依赖。</p></blockquote>
+
+        <h2 id="install">下载与安装</h2>
+        <p>到 <a href="download.html">下载页</a> 取最新版本，按平台选择：</p>
+        <table>
+          <thead><tr><th>你的设备</th><th>下载哪个包</th></tr></thead>
+          <tbody>
+            <tr><td>Windows x64</td><td><code>MBCCtools-win-x86_64.zip</code>（绝大多数人）</td></tr>
+            <tr><td>Windows ARM</td><td><code>MBCCtools-win-aarch64.zip</code>（骁龙 X 等 ARM 机型）</td></tr>
+            <tr><td>macOS Intel</td><td><code>MBCCtools-macos-x86_64.zip</code>（未实测）</td></tr>
+            <tr><td>macOS Apple Silicon</td><td><code>MBCCtools-macos-aarch64.zip</code>（未实测）</td></tr>
+          </tbody>
+        </table>
+        <p>解压到任意目录（建议<strong>纯英文路径</strong>，不要放在 Program Files 这类需要管理员权限的位置），然后运行 <code>MBCCtools.exe</code>。首次启动会准备包内运行时，比平时慢一些，属正常现象。</p>
+        <blockquote><p>不确定自己是不是 ARM？任务管理器 → 性能 → CPU，型号里带「ARM」才是。否则一律选 x86_64。</p></blockquote>
+
+        <h2 id="connect">连接模拟器</h2>
+        <ol>
+          <li>启动模拟器，进入<strong>主菜单</strong>，把分辨率设为 <strong>1280×720（240 DPI）</strong>。</li>
+          <li>在模拟器设置里找到 <strong>ADB 端口</strong>。MuMu 常见为 <code>16384</code>，即地址 <code>127.0.0.1:16384</code>；其它模拟器照抄设置里显示的端口。</li>
+          <li>在 MBCCtools 界面里添加 ADB 设备，填入地址并连接。连接成功后能看到机型与当前分辨率。</li>
+          <li>如果连不上：确认模拟器正在运行、端口没被其它工具占用（多个 MAA 客户端会抢端口），必要时重启模拟器后再连。</li>
+        </ol>
+
+        <h2 id="run">首次运行</h2>
+        <ol>
+          <li>把游戏手动停在<strong>主菜单</strong>（已经登录好的状态）。</li>
+          <li>在左侧任务列表勾选今天想跑的任务，拖动调整顺序。第一次建议只勾「启动」+ 一两个日常任务，确认能正常跑通。</li>
+          <li>点开始。界面上能实时看到日志和进度，任务跑完会自动停下。</li>
+          <li>跑通了再把整套日常排进去，之后每天一键即可。</li>
+        </ol>
+        <blockquote><p>少数任务有前置要求：<strong>抽卡记录</strong>要先打开游戏内记录页，<strong>秘盟兑换</strong>要先打开秘盟兑换页，<strong>破碎防线</strong>建议先进入对应界面。</p></blockquote>
+
+        <h2 id="tasks">任务清单</h2>
+        <p>当前版本内置 17 个任务。每个任务在界面里都有自己的「说明」，写清了前置条件与注意事项——跑之前扫一眼最省事。</p>
+        <table>
+          <thead><tr><th>任务</th><th>做什么</th></tr></thead>
+          <tbody><tr><td>启动</td><td>自动进入游戏，处理登录前后的广告与活动弹窗，顺带做禁闭者情绪检测</td></tr><tr><td>助手待办</td><td>官服试验功能：把当日待办一次性过一遍</td></tr><tr><td>秘盟捐赠</td><td>进入秘盟页完成当天的捐赠</td></tr><tr><td>秘盟兑换</td><td>采购办 → 玩法兑换 → 秘盟兑换，按本月限购买满勾选物资，初阶/中阶/高阶自动切换</td></tr><tr><td>好友点数</td><td>领取好友点数</td></tr><tr><td>监管奖励</td><td>领取监管奖励</td></tr><tr><td>采购办免费礼包</td><td>领取采购办的每日免费礼包</td></tr><tr><td>一键派遣</td><td>每日派遣，可选区域</td></tr><tr><td>领取体力</td><td>领取每日体力</td></tr><tr><td>邮箱</td><td>一键领取邮箱附件</td></tr><tr><td>浊暗之阱</td><td>扫荡浊暗之阱，含助手模式兜底入口</td></tr><tr><td>记忆风暴</td><td>扫荡记忆风暴，调令不足时自动取消并返回</td></tr><tr><td>每日体力用途</td><td>按选项把当天体力花在指定的扫荡关卡上</td></tr><tr><td>监察密令</td><td>领取监察密令的每日/密令奖励</td></tr><tr><td>破碎防线</td><td>自动打完破碎防线，内海地图用复位 + 分步拖动识别</td></tr><tr><td>暗域自动重开</td><td>暗域打完后自动重开一轮</td></tr><tr><td>抽卡记录</td><td>翻查游戏内抽卡记录页，逐条落档时间/卡池/稀有度/角色</td></tr></tbody>
+        </table>
+
+        <h2 id="gacha">抽卡记录</h2>
+        <p>这是 1.5.0 起新增的独立模块，把游戏内的抽卡记录搬进本地，方便自己算保底、看分布。</p>
+        <h3>怎么采</h3>
+        <ol>
+          <li>在模拟器里手动打开游戏内的<strong>抽卡记录</strong>页（当前显示哪个卡池就采哪个卡池）。</li>
+          <li>运行「抽卡记录」任务，采完自动结束。要采其它卡池，切过去再跑一次。</li>
+          <li>回界面左侧「抽卡记录」页，点顶栏「更新记录」查看结果。</li>
+        </ol>
+        <h3>识别方式怎么选</h3>
+        <ul>
+          <li><strong>完整识别</strong>：从第 1 页翻完整份列表、逐行去重，不漏页但慢一些。</li>
+          <li><strong>识别到已知停止</strong>：撞见已入库的记录就停，适合刚抽完卡补记录。</li>
+        </ul>
+        <h3>数据在哪</h3>
+        <ul>
+          <li><code>record/抽卡记录/*.jsonl</code>：档案本体，按追踪类型分文件，自动去重、只追加新记录。</li>
+          <li><code>record/抽卡记录.xlsx</code>：一个追踪类型一张表，按时间倒序。</li>
+          <li><code>record/抽卡记录.md</code>：各类型抽数与最近出货的摘要。</li>
+        </ul>
+        <p>采集只在记录页里翻页，不消耗任何抽卡道具；能采到多少条取决于游戏记录页还保留多少明细，建议抽完顺手采一次。</p>
+
+        <h2 id="update">更新方式</h2>
+        <p>三种方式，按你的网络情况选：</p>
+        <ul>
+          <li><strong>GitHub</strong>：下载新的压缩包，解压后覆盖旧目录。国内可能需要自备网络环境。</li>
+          <li><strong>Mirror酱</strong>：在设置里填入 CDK，之后可在界面里直接检查更新、走高速 CDN 下载。版本检测是免费的。</li>
+          <li><strong>手动</strong>：只下资源包，直接覆盖现有文件夹。</li>
+        </ul>
+        <p>更新前建议备份 <code>config</code>、<code>record</code> 等目录，避免自己改过的配置被覆盖。</p>
+
+        <h2 id="trouble">故障排查</h2>
+        <div class="faq">
+          <details><summary><span class="q">01</span>提示「应用程序错误」或双击没反应<span class="ic" aria-hidden="true"></span></summary><div class="a"><p>安装 <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ Redistributable</a> 与 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10.0</a>，重启后再试。</p></div></details><details><summary><span class="q">02</span>「Agent 启动失败」/ 任务连不上设备<span class="ic" aria-hidden="true"></span></summary><div class="a"><p>确认是最新发布包（v1.5.1 起已自带运行时）；检查杀软是否删了包内文件，必要时加白名单后重新解压；路径尽量用纯英文。仍不行就导出日志提 Issue。</p></div></details><details><summary><span class="q">03</span>任务卡在某个页面或识别错位<span class="ic" aria-hidden="true"></span></summary><div class="a"><p>先把模拟器切到 <strong>1280×720（240 DPI）</strong>；确认游戏语言与界面没有改版；再看看任务说明里的前置条件（比如要先打开某个页面）。改版导致的失效需要等作者更新模板。</p></div></details><details><summary><span class="q">04</span>扫荡时弹出「调令不足，是否购买」<span class="ic" aria-hidden="true"></span></summary><div class="a"><p>这是游戏内的正常弹窗，任务里已有专门的分支识别它并点「取消」返回主菜单。若仍旧卡住，把日志和截图提到 Issues。</p></div></details><details><summary><span class="q">05</span>怎么导出日志<span class="ic" aria-hidden="true"></span></summary><div class="a"><p>日志面板右上角「导出日志」，或者直接把安装目录下的 <code>logs</code> 与 <code>debug</code> 文件夹打包。反馈时附上这些最有效。</p></div></details>
+        </div>
+        <p style="margin-top:22px">还没解决？去 <a href="https://github.com/quietlysnow/MBCCtools/issues" target="_blank" rel="noopener">GitHub Issues</a> 搜一下有没有相同问题，或者带着版本号、模拟器与分辨率、复现步骤、日志开新 Issue。</p>
+
+        <h2 id="contribute">参与开发</h2>
+        <p>项目主要用 Pipeline 低代码方式实现，改任务节点、换模板图、调阈值都不需要打包，准备好模拟器和发布版 GUI 就能开工。完整的流程、节点写法约定与提交前自检见仓库里的 <a href="https://github.com/quietlysnow/MBCCtools/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>。</p>
+        <ul>
+          <li>仓库：<a href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener">quietlysnow/MBCCtools</a></li>
+          <li>识别调试：<code>tools/recognition_probe.py</code> 能离线跑一张截图，比反复启动模拟器快。</li>
+          <li>无法实机验证的改动，请在 PR 里注明「未验证」并写清期望行为。</li>
+        </ul>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <h5>本页目录</h5>
+        <a href="#prepare" data-toc="prepare">环境准备</a><a href="#install" data-toc="install">下载与安装</a><a href="#connect" data-toc="connect">连接模拟器</a><a href="#run" data-toc="run">首次运行</a><a href="#tasks" data-toc="tasks">任务清单</a><a href="#gacha" data-toc="gacha">抽卡记录</a><a href="#update" data-toc="update">更新方式</a><a href="#trouble" data-toc="trouble">故障排查</a><a href="#contribute" data-toc="contribute">参与开发</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-256.png" width="34" height="34" alt="">
+          <span>MBCCtools<small>MAAFRAMEWORK POWERED</small></span>
+        </a>
+        <p>基于 MaaFramework 的《无期迷途》自动化小助手，用图像识别把每天的重复劳动交给脚本。开源、免费、本地运行。</p>
+      </div>
+      <div>
+        <h5>站点</h5>
+        <ul>
+          <li><a href="index.html#features">功能特性</a></li>
+          <li><a href="guide.html">使用指南</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>资源</h5>
+        <ul>
+          <li><a href="download.html">下载安装</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/releases" target="_blank" rel="noopener">历史版本</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>社区</h5>
+        <ul>
+          <li><a href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/MaaXYZ/MaaFramework" target="_blank" rel="noopener">MaaFramework</a></li>
+          <li><a href="https://mirrorchyan.com/zh/projects?rid=MBCCtools" target="_blank" rel="noopener">Mirror酱 高速更新</a></li>
+          <li><a href="https://github.com/mxia9416/MACC" target="_blank" rel="noopener">MACC（前身）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="disclaimer">本站为 MBCCtools 的民间项目主页，与《无期迷途》官方及其开发商无任何关联。工具仅供个人学习与交流，<strong>完全免费发布，请勿向任何人付费购买</strong>。</p>
+      <p class="mono">© <span data-year>2026</span> MBCCtools · MIT License · made by quietlysnow &amp; contributors</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

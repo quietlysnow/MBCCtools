@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBCCtools — 无期迷途自动化小助手</title>
+<meta name="description" content="基于 MaaFramework 的《无期迷途》自动化小助手：17 个内置任务覆盖启动、秘盟捐赠、体力扫荡、破碎防线与抽卡记录。开源免费，Windows 解压即用。">
+<link rel="canonical" href="https://mbcctools.xyz/">
+<meta name="theme-color" content="#07080b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBCCtools">
+<meta property="og:title" content="MBCCtools — 无期迷途自动化小助手">
+<meta property="og:description" content="基于 MaaFramework 的《无期迷途》自动化小助手：17 个内置任务覆盖启动、秘盟捐赠、体力扫荡、破碎防线与抽卡记录。开源免费，Windows 解压即用。">
+<meta property="og:url" content="https://mbcctools.xyz/">
+<meta property="og:image" content="https://mbcctools.xyz/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<div class="bg-field" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="MBCCtools 首页">
+      <img src="assets/img/logo-256.png" width="34" height="34" alt="MBCCtools 标志">
+      <span>MBCCtools<small>PATH TO NOWHERE ASSISTANT</small></span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="guide.html">使用指南</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="faq.html">常见问题</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm gh-link" href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53v-1.9c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.58 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 0 1 5.54 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.02.75 2.06v3.05c0 .29.2.64.76.53a10.99 10.99 0 0 0 7.51-10.44C23.01 5.24 18.27.5 12 .5Z"/></svg><span class="gh-stars" data-gh-stars>56</span>
+      </a>
+      <a class="btn btn--primary btn--sm btn--download" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg><span>下载</span></a>
+    </div>
+    <button class="nav__burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">首页</a>
+  <a href="guide.html">使用指南</a>
+  <a href="changelog.html">更新日志</a>
+  <a href="faq.html">常见问题</a>
+  <a href="download.html">下载安装</a>
+  <a class="btn btn--primary" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>下载最新版</a>
+</div>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <span class="pill"><span class="dot"></span>v1.5.2 已发布 · <b>MaaFramework</b> 驱动</span>
+        <h1>
+          <span class="line">把重复的日常，</span>
+          <span class="line"><span class="glitch" data-text="交出去。">交出去。</span></span>
+        </h1>
+        <p class="hero__sub">MBCCtools 是《无期迷途》的自动化小助手：图像识别 + 模拟控制，从登录、秘盟捐赠、体力扫荡到抽卡记录，<strong>17 个内置任务</strong>，勾一次，剩下的交给它。</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>下载 Windows 版</a>
+          <a class="btn btn--ghost" href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>阅读使用指南</a>
+        </div>
+        <div class="hero__meta">
+          <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.2-1v7H3V5.6Zm8.4-1.2L21 3v8.6h-9.6V4.4ZM3 12.8h7.2v7L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>Windows x64 / ARM</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>解压即用</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>本地运行 · MIT 开源</span>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="mascot">
+          <div class="mascot__ring"></div>
+          <div class="mascot__frame">
+            <img src="assets/img/logo-512.png" width="512" height="512" alt="MBCCtools 标志">
+          </div>
+          <div class="mascot__tag"><span class="dot"></span><b>运行中</b> · 体力扫荡</div>
+          <div class="mascot__tag mascot__tag--2"><b>v1.5.2</b> · 17 个任务待命</div>
+          <div class="mascot__streak"></div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track"><span class="marquee__item"><b>启动</b></span><span class="marquee__item"><b>助手待办</b></span><span class="marquee__item"><b>秘盟捐赠</b></span><span class="marquee__item"><b>秘盟兑换</b></span><span class="marquee__item"><b>好友点数</b></span><span class="marquee__item"><b>监管奖励</b></span><span class="marquee__item"><b>采购办免费礼包</b></span><span class="marquee__item"><b>一键派遣</b></span><span class="marquee__item"><b>领取体力</b></span><span class="marquee__item"><b>邮箱</b></span><span class="marquee__item"><b>浊暗之阱</b></span><span class="marquee__item"><b>记忆风暴</b></span><span class="marquee__item"><b>每日体力用途</b></span><span class="marquee__item"><b>监察密令</b></span><span class="marquee__item"><b>破碎防线</b></span><span class="marquee__item"><b>暗域自动重开</b></span><span class="marquee__item"><b>抽卡记录</b></span><span class="marquee__item"><b>启动</b></span><span class="marquee__item"><b>助手待办</b></span><span class="marquee__item"><b>秘盟捐赠</b></span><span class="marquee__item"><b>秘盟兑换</b></span><span class="marquee__item"><b>好友点数</b></span><span class="marquee__item"><b>监管奖励</b></span><span class="marquee__item"><b>采购办免费礼包</b></span><span class="marquee__item"><b>一键派遣</b></span><span class="marquee__item"><b>领取体力</b></span><span class="marquee__item"><b>邮箱</b></span><span class="marquee__item"><b>浊暗之阱</b></span><span class="marquee__item"><b>记忆风暴</b></span><span class="marquee__item"><b>每日体力用途</b></span><span class="marquee__item"><b>监察密令</b></span><span class="marquee__item"><b>破碎防线</b></span><span class="marquee__item"><b>暗域自动重开</b></span><span class="marquee__item"><b>抽卡记录</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__num">17<i>个</i></div><div class="stat__label">内置任务，覆盖日常到抽卡</div></div>
+      <div class="stat"><div class="stat__num">4<i>平台</i></div><div class="stat__label">Windows / macOS 双架构安装包</div></div>
+      <div class="stat"><div class="stat__num" data-gh-stars-text>56<i>★</i></div><div class="stat__label">GitHub 上的星星</div></div>
+      <div class="stat"><div class="stat__num" data-gh-version>v1.5.2</div><div class="stat__label">当前最新版本</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow"><i>// 01</i> 功能</p>
+        <h2 class="h2">一天要做的事，<em>它都记得</em></h2>
+        <p class="lede">从进游戏的第一步到最后一条抽卡记录。任务之间可以随意排序、组合，跑完一轮就收工。</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="guide.html#tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>完整任务清单</a>
+    </div>
+    <div class="cards">
+      
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></div>
+          <h3>启动与环境</h3>
+          <p>自动进入游戏，处理登录前后的广告、活动弹窗与「安装包检查中」的等待，再顺手把禁闭者情绪检测做完。</p>
+          <div class="chips"><span class="chip">启动</span><span class="chip">登录前处理</span><span class="chip">情绪检测</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2"/></svg></div>
+          <h3>日常收益</h3>
+          <p>监管奖励、采购办免费礼包、每日体力、邮箱附件、监察密令——该点的都点一遍，不漏也不重复。</p>
+          <div class="chips"><span class="chip">监管奖励</span><span class="chip">免费礼包</span><span class="chip">领取体力</span><span class="chip">邮箱</span><span class="chip">监察密令</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c0-3.1 2.5-5.5 5.5-5.5s5.5 2.4 5.5 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17.5 14.8c1.9.7 3.2 2.5 3.2 4.7"/></svg></div>
+          <h3>秘盟与社交</h3>
+          <p>捐满秘盟、按本月限购买满秘盟兑换的三档物资、把好友点数领掉。</p>
+          <div class="chips"><span class="chip">秘盟捐赠</span><span class="chip">秘盟兑换</span><span class="chip">好友点数</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/></svg></div>
+          <h3>体力扫荡</h3>
+          <p>按你选好的关卡一路扫过去，调令不足会自己取消、返回主菜单，不会卡在弹窗上。</p>
+          <div class="chips"><span class="chip">浊暗之阱</span><span class="chip">记忆风暴</span><span class="chip">淘金狂热</span><span class="chip">秘金盛宴 N3/N4</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>破碎防线</h3>
+          <p>自动打完破碎防线与暗域：内海地图改用复位 + 分步拖动重新识别，周一的门闩也一并处理。</p>
+          <div class="chips"><span class="chip">破碎防线</span><span class="chip">暗域自动重开</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="8" y="11" width="3" height="6" rx="1"/><rect x="14" y="7" width="3" height="10" rx="1"/></svg></div>
+          <h3>抽卡记录</h3>
+          <p>翻查游戏内记录页，把每一抽的时间、卡池、稀有度、角色逐条落档，附概览、表格、保底统计与 xlsx 导出。</p>
+          <div class="chips"><span class="chip">概览</span><span class="chip">表格</span><span class="chip">统计</span><span class="chip">xlsx 导出</span></div>
+        </article>
+      <article class="card reveal" style="grid-column:1/-1">
+        <h3>17 个任务，随取随用</h3>
+        <p>每个任务都有自己的选项与前置说明。不需要的就不勾，需要哪几项就串哪几项。</p>
+        <div class="chips"><span class="chip">启动</span><span class="chip">助手待办</span><span class="chip">秘盟捐赠</span><span class="chip">秘盟兑换</span><span class="chip">好友点数</span><span class="chip">监管奖励</span><span class="chip">采购办免费礼包</span><span class="chip">一键派遣</span><span class="chip">领取体力</span><span class="chip">邮箱</span><span class="chip">浊暗之阱</span><span class="chip">记忆风暴</span><span class="chip">每日体力用途</span><span class="chip">监察密令</span><span class="chip">破碎防线</span><span class="chip">暗域自动重开</span><span class="chip">抽卡记录</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="preview">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow"><i>// 02</i> 界面</p>
+        <h2 class="h2">任务、选项、日志，<em>都在一屏里</em></h2>
+        <p class="lede">界面基于定制版 MFAAvalonia：左边选任务，中间配选项，右边看日志和进度，跑完自动停下。</p>
+      </div>
+    </div>
+    <div class="preview reveal">
+      <div class="preview__bar"><i></i><i></i><i></i><span class="preview__title">MBCCtools — 任务面板</span></div>
+      <div class="preview__body">
+        <aside class="preview__side">
+          <h4>任务列表</h4>
+          <div class="preview__item is-done">启动</div>
+          <div class="preview__item is-done">秘盟捐赠</div>
+          <div class="preview__item is-done">领取体力</div>
+          <div class="preview__item is-active">体力扫荡</div>
+          <div class="preview__item">破碎防线</div>
+          <div class="preview__item">抽卡记录</div>
+          <div class="preview__item">暗域自动重开</div>
+        </aside>
+        <div class="preview__main">
+          <h5>体力扫荡</h5>
+          <p class="hint">每日体力用途 · 扫荡浊暗之阱</p>
+          <div class="field">
+            <label>扫荡目标</label>
+            <div class="box"><span>浊暗之阱 · 第 3 层</span><span>▾</span></div>
+          </div>
+          <div class="field">
+            <label>任务循环</label>
+            <div class="box"><span>跑完即停</span><span class="toggle"></span></div>
+          </div>
+          <div class="field">
+            <label>识别方式</label>
+            <div class="box"><span>完整识别</span><span>▾</span></div>
+          </div>
+        </div>
+        <div class="preview__log">
+          <h5>运行日志</h5>
+          <div class="log-line"><time>20:14:03</time><span class="k">启动</span>进入游戏</div>
+          <div class="log-line ok"><time>20:14:41</time><span class="k">秘盟</span>捐赠完成</div>
+          <div class="log-line ok"><time>20:15:02</time><span class="k">体力</span>已领取 120</div>
+          <div class="log-line"><time>20:15:20</time><span class="k">扫荡</span>浊暗之阱 ×3</div>
+          <div class="log-line warn"><time>20:17:08</time><span class="k">提示</span>调令不足，已取消</div>
+          <div class="log-line ok"><time>20:17:35</time><span class="k">完成</span>本次日常结束</div>
+        </div>
+      </div>
+      <div class="preview__foot">
+        <div class="bar"><i></i></div>
+        <small>任务 5 / 7 · 用时 3m 32s</small>
+      </div>
+    </div>
+    <p class="preview__note">界面示意：实际界面为定制版 MFAAvalonia，以发布包内的版本为准。</p>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow"><i>// 03</i> 上手</p>
+        <h2 class="h2">三步，从下载到<em>跑完日常</em></h2>
+        <p class="lede">不需要装 Python，不需要配环境变量。解压、连上模拟器、勾任务。</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>详细指南</a>
+    </div>
+    <div class="steps reveal">
+      <article class="step">
+        <span class="step__n">STEP 01</span>
+        <h3>下载并解压</h3>
+        <p>下载最新版本压缩包，解压到任意<strong>纯英文路径</strong>，运行里面的 <code>.exe</code>。首次启动会准备包内运行时，稍等一会儿。</p>
+        <a class="step__link" href="download.html">去下载页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </article>
+      <article class="step">
+        <span class="step__n">STEP 02</span>
+        <h3>连上模拟器</h3>
+        <p>打开模拟器（推荐 <strong>1280×720 / 240 DPI</strong>），在界面里添加 ADB 设备，填模拟器的 ADB 地址，例如 <code>127.0.0.1:16384</code>。</p>
+        <a class="step__link" href="guide.html#connect">怎么填地址 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </article>
+      <article class="step">
+        <span class="step__n">STEP 03</span>
+        <h3>勾任务，开跑</h3>
+        <p>先把游戏停在主菜单，勾上今天要跑的任务、按顺序排好，点开始。剩下的它自己走，你去看别的。</p>
+        <a class="step__link" href="guide.html#tasks">每个任务做什么 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="notes reveal">
+      <div class="note">
+        <div class="note__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M9 20.5h6M12 16.5v4"/></svg></div>
+        <div><h4>分辨率优先 1280×720</h4><p>240 DPI 的 720p 兼容性最好。项目本身在 MuMu 模拟器 5 的 2560×1440 平板版上开发，模板统一按 720p 处理。</p></div>
+      </div>
+      <div class="note">
+        <div class="note__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 3 20h18L12 4.5Z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></div>
+        <div><h4>启动报错先装运行库</h4><p>「应用程序错误」多半是缺 <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ 运行库</a> 或 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10.0</a>。</p></div>
+      </div>
+      <div class="note note--pink">
+        <div class="note__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h4>完全免费，谨防收费骗局</h4><p>项目以 MIT 协议开源，所有发布都在 GitHub。任何人向你收费售卖本工具都是骗子。</p></div>
+      </div>
+      <div class="note">
+        <div class="note__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.9L12 18.5l-1.8-5.8L4.7 10.8 10.2 9 12 3.5Z"/></svg></div>
+        <div><h4>以官服为主，持续更新</h4><p>作者用业余时间维护，官服优先；B 服 / 国际服有 overlay 跟进。更新日志里能看到每次改了什么。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="changelog">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow"><i>// 04</i> 更新</p>
+        <h2 class="h2">一直在改，<em>也一直记着</em></h2>
+        <p class="lede">每次改动都写清楚：新增了什么任务、修了哪个卡住的地方、优化了哪段流程。</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="changelog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>全部更新日志</a>
+    </div>
+    <div class="releases reveal">
+      <article class="release">
+        <div class="release__head">
+          <span class="release__ver">v1.5.2</span>
+          <span class="release__tag">最新</span>
+          <span class="release__date">2026-10-20</span>
+        </div>
+        <p class="release__sec">新增</p><ul><li>新增「<strong>秘盟兑换</strong>」任务：采购办 → 玩法兑换 → 秘盟兑换页按本月限购买满勾选物资，初阶 / 中阶 / 高阶三档自动依次切换，每档横滑一屏覆盖完整列表。</li></ul><p class="release__sec">修复</p><ul><li>抽卡记录：页码读不出时改用行内容判停，修复发布安装第 10 页起记录被静默截断的问题。</li><li>抽卡记录：补装 <b>openpyxl</b>，修复 xlsx 导出被静默跳过、只拿到 md 摘要的问题。</li></ul><p class="release__sec">优化</p><ul><li>问题反馈模板改为上传整个 <b>logs</b> 与 <b>debug</b> 文件夹，排查更快。</li></ul>
+      </article>
+      <article class="release">
+        <div class="release__head">
+          <span class="release__ver">v1.5.1</span>
+          
+          <span class="release__date">2026-10-11</span>
+        </div>
+        <p class="release__sec">修复</p><ul><li>修复发布安装启动即报「Agent 启动失败」、任务连不上设备的问题：改为包内自带便携解释器与 MaaFw 依赖，不再要求用户自备 Python。</li><li>登录前处理新增「安装包检查中」等待轮询，timeout 30s → 90s。</li></ul><p class="release__sec">优化</p><ul><li>程序图标按尺寸重打：小尺寸用「脸 + 护目镜」裁切，大尺寸用原画。</li><li>配套 GUI 更新到定制版 v1.1。</li></ul>
+      </article>
+      <article class="release">
+        <div class="release__head">
+          <span class="release__ver">v1.5.0</span>
+          
+          <span class="release__date">2026-10-10</span>
+        </div>
+        <p class="release__sec">新增</p><ul><li>新增「<strong>抽卡记录</strong>」任务：自动翻查游戏内抽卡记录页，逐条落档时间 / 卡池 / 稀有度 / 角色。</li><li>配套 GUI 更新到定制版 v1.0，新增「抽卡记录」「活动提醒」两个页面。</li><li>多账号轮换生成器与队列尾「收工」脚本。</li></ul><p class="release__sec">修复</p><ul><li>破碎防线：修复内海地图进不去，改为复位 + 分步拖动重新识别，并新增周一门闩。</li><li>浊暗之阱：重写扫荡流程，新增「助手模式」兜底入口。</li></ul>
+      </article></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow"><i>// 05</i> 问答</p>
+        <h2 class="h2">你可能想问的</h2>
+        <p class="lede">装不上、连不上、抽卡记录采不全——先看看这里。</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>全部问题</a>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary><span class="q">01</span>分辨率要怎么设？<span class="ic" aria-hidden="true"></span></summary>
+        <div class="a"><p><strong>1280×720（240 DPI）兼容性最佳</strong>，遇到识别问题优先切到这个分辨率。项目本身是在 MuMu 模拟器 5 的 2560×1440（280 DPI）平板版环境下开发的，但截图模板统一按 720p 处理。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">02</span>怎么把模拟器连上？<span class="ic" aria-hidden="true"></span></summary>
+        <div class="a"><p>打开模拟器后，在界面里添加一个 ADB 设备，填上模拟器的 ADB 地址。MuMu 常见是 <code>127.0.0.1:16384</code>，其他模拟器在自己的设置里能看到<strong>「ADB 端口」</strong>，照抄即可。连接成功后设备列表里会显示机型与分辨率。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">03</span>用这个会封号吗？<span class="ic" aria-hidden="true"></span></summary>
+        <div class="a"><p>工具在你自己电脑上做图像识别并模拟点击，不注入游戏、不改内存、不碰服务端。但任何自动化都存在被判定为异常操作的风险，本项目<strong>未获得官方授权</strong>，使用风险由使用者自己承担。稳妥起见：别拿大号高强度挂机，先在小号上跑通再决定。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">04</span>这个工具收费吗？<span class="ic" aria-hidden="true"></span></summary>
+        <div class="a"><p>完全免费、开源（MIT 协议）。<strong>任何人以 MBCCtools 的名义向你收费，都是骗子。</strong>Mirror酱的 CDK 是那个平台的加速服务，跟本工具本身无关。</p></div>
+      </details></div>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div style="position:relative">
+        <h2>今天的日常，交给它去跑。</h2>
+        <p>下载最新版本，解压，连上模拟器。剩下的时间，留给你自己想做的事。</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>下载 v1.5.2</a>
+        <a class="btn btn--ghost" href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53v-1.9c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.58 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.04 1.13a10.6 10.6 0 0 1 5.54 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.02.75 2.06v3.05c0 .29.2.64.76.53a10.99 10.99 0 0 0 7.51-10.44C23.01 5.24 18.27.5 12 .5Z"/></svg>Star on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-256.png" width="34" height="34" alt="">
+          <span>MBCCtools<small>MAAFRAMEWORK POWERED</small></span>
+        </a>
+        <p>基于 MaaFramework 的《无期迷途》自动化小助手，用图像识别把每天的重复劳动交给脚本。开源、免费、本地运行。</p>
+      </div>
+      <div>
+        <h5>站点</h5>
+        <ul>
+          <li><a href="index.html#features">功能特性</a></li>
+          <li><a href="guide.html">使用指南</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>资源</h5>
+        <ul>
+          <li><a href="download.html">下载安装</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/releases" target="_blank" rel="noopener">历史版本</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          <li><a href="https://github.com/quietlysnow/MBCCtools/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>社区</h5>
+        <ul>
+          <li><a href="https://github.com/quietlysnow/MBCCtools" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/MaaXYZ/MaaFramework" target="_blank" rel="noopener">MaaFramework</a></li>
+          <li><a href="https://mirrorchyan.com/zh/projects?rid=MBCCtools" target="_blank" rel="noopener">Mirror酱 高速更新</a></li>
+          <li><a href="https://github.com/mxia9416/MACC" target="_blank" rel="noopener">MACC（前身）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="disclaimer">本站为 MBCCtools 的民间项目主页，与《无期迷途》官方及其开发商无任何关联。工具仅供个人学习与交流，<strong>完全免费发布，请勿向任何人付费购买</strong>。</p>
+      <p class="mono">© <span data-year>2026</span> MBCCtools · MIT License · made by quietlysnow &amp; contributors</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
