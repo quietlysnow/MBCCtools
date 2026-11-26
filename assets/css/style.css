@@ -751,3 +751,14 @@ button{font:inherit;color:inherit}
 .step__link{white-space:nowrap}
 .step__link svg{flex:none}
 .section__head .btn{white-space:nowrap}
+
+/* 中屏：导航折叠得更早，避免链接折行 */
+@media (max-width:940px){
+  .nav__links{display:none}
+  .nav__burger{display:flex}
+  .nav__inner{gap:16px}
+  .marks{display:none}
+}
+.nav__links a{white-space:nowrap}
+.marquee__item{color:var(--muted)}
+.marquee__item b{color:#b9c3cf}
