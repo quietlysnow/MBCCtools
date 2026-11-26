@@ -734,7 +734,7 @@ button{font:inherit;color:inherit}
 .dl-hero__note code{font-family:var(--mono);font-size:12px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .dl-hero__note a{color:#cdf6ef;text-decoration:underline;text-underline-offset:2px}
 
-.release__dl{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--cyan)}
+.release__dl{margin-left:6px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--cyan)}
 .release__dl svg{width:13px;height:13px}
 .release__dl:hover{text-decoration:underline;text-underline-offset:3px}
 .release li a{color:#cdf6ef;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(62,240,220,.35)}

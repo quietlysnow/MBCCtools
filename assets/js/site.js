@@ -121,14 +121,14 @@
   }
 
   function cleanTitle(s) {
-    var t = String(s);
+    var chars = Array.from(String(s));
     var i = 0;
-    while (i < t.length) {
-      var c = t.charCodeAt(i);
+    while (i < chars.length) {
+      var c = chars[i].codePointAt(0);
       if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c >= 0x2e80) break;
       i += 1;
     }
-    return t.slice(i).trim();
+    return chars.slice(i).join("").trim();
   }
 
   function fmtDate(iso) {
@@ -165,6 +165,7 @@
         if (inList) { html += "</ul>"; inList = false; }
         var title = cleanTitle(line.slice(4));
         if (/^release$/i.test(title)) return;
+        if (!title) return;
         html += '<p class="release__sec">' + esc(title) + "</p>";
         return;
       }
@@ -176,6 +177,7 @@
         return;
       }
       if (inList) { html += "</ul>"; inList = false; }
+      if (/mirrorchyan\.com|Mirror酱 CDK/i.test(line)) return;
       html += "<p>" + inline(line) + "</p>";
     });
     if (inList) html += "</ul>";
