@@ -106,7 +106,7 @@ AgentServer.start_up(sock_id)
 验证状态与约束：
 
 - 连通性已实测：2026-09-19 首次握手成功；2026-10-10 的实机日志里能看到 `通用关闭弹窗` 真的调到了 `CloseButton`（那几次是未命中，属正常返回）。**「命中后点掉弹窗」没有专门的回归记录，别当成已验证。**
-- **AgentServer 的 Python 绑定版本必须与 AgentClient 的协议代一致**：当前钉 `pip install MaaFw==5.12.3`（与 MFA 加载的 v5.12.3 逐版本一致）。换 MaaFramework / MFAAvalonia 版本时，要同步重选 `MaaFw` 版本，否则 Custom 节点直接连不上。实测日志与「两份 dll」的坑见 §7.3。
+- **AgentServer 的 Python 绑定版本必须与 AgentClient 的协议代一致**：当前钉 `pip install MaaFw==5.14.3`（与发布包 GUI 加载的 MaaFramework 5.14.3 逐版本一致，protocol 8；2026-12-13 由 5.12.3 升级，起因见 §7.3）。换 MaaFramework / MFAAvalonia 版本时，要同步重选 `MaaFw` 版本，否则 Custom 节点直接连不上。实测日志与「两份 dll」的坑见 §7.3。
 - 自定义代码放 `agent/`，**不要**放进 `resource/`（会被当资源包扫描）。
 - **发布包自 2026-10-11 起自带解释器**（版式见 §2.3）。加这道守卫的原因：v1.5.0 的发布包其实缺 `agent/`（`install_agent()` 于 `73011cf` 被删、agent 于 `21dfec6` 加回时没恢复），`child_exec` 又指望用户机器上有装好 MaaFw 的 python。开发根 `G:\MBCCtools工作区` 永远正常（`agent/` 就在 `interface.json` 旁边），只有发布安装才暴露 —— 别再用开发根的表现推断发布包。
 
@@ -286,10 +286,10 @@ resource/
 
 ### 7.3 运行时权威版本是 `runtimes/` 那份 MaaFramework.dll
 
-MFAAvalonia 是 .NET 程序，按原生依赖解析规则加载的是 **`runtimes/win-x64/native/MaaFramework.dll`**（实测 v5.12.3）。曾经根目录还有一份同名副本（给 `MaaPiCli.exe` 用，一度是 v5.13.0、与 runtimes 不一致），**现已移除**——仓库里只有 runtimes 这一份；`.scratch/maafw5123/` 只是本地离线自测解包（gitignored，见 §14.4）。
+MFAAvalonia 是 .NET 程序，按原生依赖解析规则加载的是 **`runtimes/win-x64/native/MaaFramework.dll`**（发布包实测 v5.14.3）。曾经根目录还有一份同名副本（给 `MaaPiCli.exe` 用，一度是 v5.13.0、与 runtimes 不一致），**现已移除**——仓库里只有 runtimes 这一份；`.scratch/maafw5123/` 只是本地离线自测解包（gitignored，见 §14.4）。
 
 - 想知道"本项目运行时到底是哪个版本"，读 `runtimes/win-x64/native/MaaFramework.dll` 的版本串，或直接看 `debug/maafw.log` 里 `AgentClient::connect` 打出的 client 版本，**不要**依赖其他位置的 dll。
-- 这条直接决定 Custom 能不能用：AgentServer（Python 绑定）与 AgentClient（MFA 加载的那份）协议必须同代，5.12.x=protocol 7、5.13.x=protocol 8，跨代直接拒连（日志 `Protocol version mismatch` + `Please update AgentClient`，随后 MFA 还会抛一个自己侧的 `NullReferenceException`，那句 `Agent 'python' failed to start` 是它的连锁反应，不是真的启动命令失败）。
+- 这条直接决定 Custom 能不能用：AgentServer（Python 绑定）与 AgentClient（MFA 加载的那份）协议必须同代，5.12.x=protocol 7、5.13.x/5.14.x=protocol 8，跨代直接拒连（日志 `Protocol version mismatch` + `Please update AgentClient`，随后 MFA 还会抛一个自己侧的 `NullReferenceException`，那句 `Agent 'python' failed to start` 是它的连锁反应，不是真的启动命令失败）。
 - 用 `MaaPiCli.exe` 调试前先确认它加载得到 dll（它的解析路径与 MFA 不同，历史上出现过两套版本不一致）—— 出问题先确认是谁在跑。
 
 ## 8. 修改后自检
@@ -336,7 +336,7 @@ MFAAvalonia 是 .NET 程序，按原生依赖解析规则加载的是 **`runtime
 
 ## 9. MaaFramework 官方文档
 
-协议细节以 [MaaFW 官网](https://maafw.com/docs) 为准。仓库不再跟踪本地文档副本（`docs/` 已进 `.gitignore`，仅本机离线查阅）；需要对照时直接查官网，字段引入版本看 3.1 的「版本变更」表。与运行时有差异时，**以实际生效的框架版本为准**（MFA 加载 `runtimes/win-x64/native/` 那份，实测 v5.12.3，见 §7.3）。
+协议细节以 [MaaFW 官网](https://maafw.com/docs) 为准。仓库不再跟踪本地文档副本（`docs/` 已进 `.gitignore`，仅本机离线查阅）；需要对照时直接查官网，字段引入版本看 3.1 的「版本变更」表。与运行时有差异时，**以实际生效的框架版本为准**（MFA 加载 `runtimes/win-x64/native/` 那份，发布包实测 v5.14.3，见 §7.3）。
 
 | 场景 | 查哪份 |
 | ---- | ---- |

@@ -1,3 +1,13 @@
+## 1.5.3.1 (2026-12-13)
+
+### 🐛 Bug修复
+
+- 修复 1.5.3 发布包 Agent 连不上：包内 Agent 运行时（MaaFw 5.12.3，protocol 7）与配套定制 GUI 加载的 MaaFramework 5.14.3（protocol 8）跨协议代，AgentClient 直接拒连并循环重启 AgentServer。根因是 install.yml 每次发版拉取 GUI 的 latest release，而 `requirements.txt` 仍钉 5.12.3；现改为 `MaaFw==5.14.3` 与 GUI 逐版本对齐 @quietlysnow
+
+### 🔧 优化
+
+- AGENTS.md 同步 MaaFw 版本说明（§2.4 / §7.3 / §9）@quietlysnow
+
 ## 1.5.3 (2026-12-13)
 
 ### ✨ 新增

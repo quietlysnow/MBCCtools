@@ -1,22 +1,11 @@
-## 1.5.3 (2026-12-13)
-
-### ✨ 新增
-
-- 新增「暗域自动重开」任务（官服）：一期只跑一次，自动处理三处情报；运行记录记在 `config/anyu_weekly.json`，可选「一期一次 / 每次都跑」 @jie200598
-- 新增「助手待办（官服试验）」任务：按夜莺助手列出的已适配待办逐条处理，默认保留体力，也可按配置清理体力 @murongshan
+## 1.5.3.1 (2026-12-13)
 
 ### 🐛 Bug修复
 
-- 领取体力：修复进入管理局后误开个人名片、在「返回 / 主菜单」之间反复来回直到手动停止的问题 @quietlysnow
-- 暗域自动重开：修复点「行动开始」后游戏还在加载就被 8 秒超时打死、后续任务卡在队伍页空手收尾的问题；卡住时能连按返回退回主菜单 @jie200598
-- 暗域自动重开：修复「一期只跑一次」没有真正生效的问题——运行记录从未写盘，门闩等于恒放行 @quietlysnow
-- 暗域自动重开：期数 OCR 的识别范围放宽，避免「第 N 期」被框掉 @jie200598
-- 秘盟兑换：新增自动导航，从主菜单依次进采购办 → 玩法兑换 → 秘盟兑换，已停在兑换页时直接开跑 @quietlysnow
-- 破碎防线：奖励领取流程更新，补「任务达成 / 任务奖励」界面与奖励预览关闭分支，非周一自动跳过 @quietlysnow
+- 修复 1.5.3 更新后 Agent 连不上、日志反复出现「Protocol version mismatch / Please update AgentServer」的问题：包内 Agent 运行时仍是 MaaFw 5.12.3（protocol 7），而配套 GUI 已带 MaaFramework 5.14.3（protocol 8）；现把 Agent 运行时同步到 MaaFw 5.14.3 @quietlysnow
 
 ### 🔧 优化
 
-- 新增 CONTRIBUTING.md 贡献指南与 tools/recognition_probe.py 离线识别工具 @quietlysnow
-- 文档：本地 MaaFW 文档副本不再入库，协议细节改指官网；问题反馈模板同步调整 @quietlysnow
+- AGENTS.md 同步 MaaFw 版本说明（§2.4 / §7.3 / §9），避免下次发版再出现包内绑定与 GUI 跨代 @quietlysnow
 
 [已有 Mirror酱 CDK？点击前往高速下载](https://mirrorchyan.com/zh/projects?rid=MBCCtools)
