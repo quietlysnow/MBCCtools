@@ -5,7 +5,13 @@ import sys
 import json
 
 from configure import configure_ocr_model
-from prepare_agent_runtime import interpreter_relpath, prepare_runtime, resolve_platform, use_utf8_console
+from prepare_agent_runtime import (
+    detect_maafw_version,
+    interpreter_relpath,
+    prepare_runtime,
+    resolve_platform,
+    use_utf8_console,
+)
 
 
 working_dir = Path(__file__).parent
@@ -99,7 +105,21 @@ def install_agent_runtime():
     """
     platform = resolve_platform()
     relpath = interpreter_relpath(platform)
-    prepare_runtime(install_path / "agent" / "python", platform, working_dir / "requirements.txt")
+
+    # 发版时 GUI 拉的是 latest，它自带哪一代 MaaFramework 只有落盘后才知道；
+    # AgentServer 的绑定必须与它逐版本对齐，所以这里按实际二进制定 MaaFw（AGENTS.md §7.3）。
+    maafw_version = detect_maafw_version(install_path)
+    if maafw_version:
+        print(f"GUI 的 MaaFramework 版本：{maafw_version}（Agent 绑定按它安装）")
+    else:
+        print("没读到 GUI 的 MaaFramework 版本，沿用 requirements.txt 的固定版本（可能与 GUI 跨代）")
+
+    prepare_runtime(
+        install_path / "agent" / "python",
+        platform,
+        working_dir / "requirements.txt",
+        maafw_version=maafw_version,
+    )
 
     interface = _read_interface()
     for agent in _agent_entries(interface):

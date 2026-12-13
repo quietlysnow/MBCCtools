@@ -81,7 +81,7 @@ AgentServer.start_up(sock_id)
 
 - UI 会向子进程注入 `PI_*` 环境变量（`PI_CLIENT_NAME`、`PI_CONTROLLER`、`PI_RESOURCE` 等，全表见 `3.3`）。**多服项目必须读 `PI_RESOURCE`** 来判断当前选中的是官服/B服/国际服，再加载对应资源。
 - 多个 Agent 可写成数组形式。
-- **`child_exec` 在源码与发布包里不一样**（照 M9A 的版式）：源码写裸命令名 `python`，走开发机 PATH；`install.py` 打包时由 `install_agent_runtime()` 改写成包内相对路径 `./agent/python/python.exe`（macOS 是 `./agent/python/bin/python3`），`check_agent()` 兜底 —— 声明了 agent 却缺脚本或解释器，打包直接失败。解释器与依赖由 `prepare_agent_runtime.py` 现备（Windows 用官方 embed zip，macOS 用 python-build-standalone；依赖钉在根目录 `requirements.txt`）。
+- **`child_exec` 在源码与发布包里不一样**（照 M9A 的版式）：源码写裸命令名 `python`，走开发机 PATH；`install.py` 打包时由 `install_agent_runtime()` 改写成包内相对路径 `./agent/python/python.exe`（macOS 是 `./agent/python/bin/python3`），`check_agent()` 兜底 —— 声明了 agent 却缺脚本或解释器，打包直接失败。解释器与依赖由 `prepare_agent_runtime.py` 现备（Windows 用官方 embed zip，macOS 用 python-build-standalone；依赖写在根目录 `requirements.txt`）。**其中 `MaaFw` 的版本发版时以 GUI 包里 `runtimes/<rid>/native/MaaFramework.dll` 为准**：`install.py` 用 `detect_maafw_version()` 读出实际版本，生成临时 requirements 覆盖那一行，装完再校验 `maafw-<ver>.dist-info`（读不到才退回 `requirements.txt` 的固定值）。贪图省事写 `MaaFw>=x` 会装到最新大版本（如 6.0.0 = protocol 9），与 GUI 跨代直接拒连。
 - 该步骤只按平台解析 wheel、**不执行目标解释器**，所以宿主平台必须等于目标平台：`install.yml` 每条腿都在自己的 runner 上构建（`win-x64`/`win-arm64`/`macos-x64`/`macos-arm64`），跨平台构建会直接报错（M9A 同款约束）。
 
 ### 2.4 当前落地状态（2026-10-13 核对）
@@ -291,6 +291,7 @@ MFAAvalonia 是 .NET 程序，按原生依赖解析规则加载的是 **`runtime
 - 想知道"本项目运行时到底是哪个版本"，读 `runtimes/win-x64/native/MaaFramework.dll` 的版本串，或直接看 `debug/maafw.log` 里 `AgentClient::connect` 打出的 client 版本，**不要**依赖其他位置的 dll。
 - 这条直接决定 Custom 能不能用：AgentServer（Python 绑定）与 AgentClient（MFA 加载的那份）协议必须同代，5.12.x=protocol 7、5.13.x/5.14.x=protocol 8，跨代直接拒连（日志 `Protocol version mismatch` + `Please update AgentClient`，随后 MFA 还会抛一个自己侧的 `NullReferenceException`，那句 `Agent 'python' failed to start` 是它的连锁反应，不是真的启动命令失败）。
 - 用 `MaaPiCli.exe` 调试前先确认它加载得到 dll（它的解析路径与 MFA 不同，历史上出现过两套版本不一致）—— 出问题先确认是谁在跑。
+- **发版时的版本对齐是自动的**（2026-12-13 起，起因见 1.5.3 事故）：`install.py` 先 `detect_maafw_version(install/)` 读 GUI 二进制里的版本串，再按它装 `MaaFw==<ver>`，装完校验 dist-info，对不上直接让构建失败。`requirements.txt` 里的 `MaaFw==` 只服务本地开发与「读不到 GUI 版本」的兜底。因此 GUI 升级框架不需要再手动改 `requirements.txt`；但 PyPI 上若还没有对应版本的绑定，构建会失败并提示等绑定发版。
 
 ## 8. 修改后自检
 

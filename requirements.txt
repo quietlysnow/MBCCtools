@@ -1,6 +1,7 @@
 # agent 子进程（agent/main.py）的 Python 依赖，由 prepare_agent_runtime.py 装进发布包内的解释器。
 # 版本必须与 MFAAvalonia 实际加载的 MaaFramework 同协议代：runtimes/win-x64/native/MaaFramework.dll
-# 实测 v5.14.3（protocol 8，与发布包 GUI 的 MaaFramework 逐版本一致），跨代会让 AgentServer 直接拒连（AGENTS.md §7.3）。
+# 这里是本地开发与兜底值：发版时 install.py 会从 GUI 包里 runtimes/<rid>/native/MaaFramework 读出
+# 实际版本并覆盖这一行（跨协议代 AgentServer 直接拒连，AGENTS.md §7.3）。
 MaaFw==5.14.3
 # 抽卡记录导出的 xlsx（GachaRecordExport）。纯 Python wheel，四个平台通用。
 # 漏了它不报错、只跳过 xlsx 并打一行日志——v1.5.1 的发布包就是这样，

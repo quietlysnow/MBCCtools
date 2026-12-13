@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import platform as host_platform
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +41,14 @@ WHEEL_PLATFORMS = {
     "macos-x64": "macosx_13_0_x86_64",
     "macos-arm64": "macosx_13_0_arm64",
 }
+
+# GUI（MFAAvalonia-MBCC）按 .NET 原生依赖解析加载 runtimes/<rid>/native/ 下那份；
+# 这里读它的版本号来决定装哪个 MaaFw —— 两端协议代必须同代，见 AGENTS.md §7.3。
+_MAAFW_BINARY_GLOBS = (
+    # win 是 MaaFramework.dll，macOS 是 libMaaFramework.dylib；统一按名字后缀抓
+    "runtimes/*/native/*MaaFramework*",
+)
+_VERSION_RE = re.compile(rb"(?<!\d)(\d+\.\d+\.\d+)(?!\d)")
 
 _ARCH_ALIASES = {
     "x64": "x64", "x86_64": "x64", "x86-64": "x64", "amd64": "x64",
@@ -122,7 +131,67 @@ def preflight_platform(platform_name: str) -> None:
         )
 
 
-def prepare_runtime(dest: Path, platform_name: str, requirements: Path) -> None:
+def detect_maafw_version(install_root: Path) -> str | None:
+    """从 GUI 包自带的 runtimes 里读出 MaaFramework 版本。
+
+    发版时 GUI 拉的是 latest，框架版本随时会动；AgentServer 的 Python 绑定（MaaFw）
+    必须与它逐版本一致，协议代不同会直接拒连（AGENTS.md §7.3）。所以版本只能从
+    实际落盘的二进制读，不能相信 requirements.txt 里写死的值。
+    """
+    root = Path(install_root)
+    binaries = [p for pattern in _MAAFW_BINARY_GLOBS for p in root.glob(pattern) if p.is_file()]
+    if not binaries:
+        return None
+    seen: dict[str, int] = {}
+    for path in binaries:
+        try:
+            data = path.read_bytes()
+        except OSError:
+            continue
+        for match in _VERSION_RE.finditer(data):
+            text = match.group(1).decode("ascii")
+            if int(text.split(".")[0]) >= 5:
+                seen[text] = seen.get(text, 0) + 1
+    if not seen:
+        return None
+    return max(seen, key=lambda v: (tuple(int(x) for x in v.split(".")), seen[v]))
+
+
+def _requirements_with_maafw(requirements: Path, maafw_version: str) -> Path:
+    """生成一份临时 requirements，把 MaaFw 那行换成与 GUI 对齐的精确版本。"""
+    pin = f"MaaFw=={maafw_version}"
+    out: list[str] = []
+    replaced = False
+    for line in requirements.read_text(encoding="utf-8").splitlines():
+        if line.split("#", 1)[0].strip().lower().startswith("maafw"):
+            out.append(pin)
+            replaced = True
+        else:
+            out.append(line)
+    if not replaced:
+        out.append(pin)
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False)
+    with handle:
+        handle.write("\n".join(out) + "\n")
+    return Path(handle.name)
+
+
+def _verify_maafw_version(dest: Path, platform_name: str, expected: str) -> None:
+    """装完必须真的是那个版本 —— 静默装错的代价是发布包跨协议代。"""
+    site_packages = site_packages_path(dest, platform_name)
+    if (site_packages / f"maafw-{expected}.dist-info").is_dir():
+        return
+    installed = sorted(path.name for path in site_packages.glob("maafw-*.dist-info"))
+    raise SystemExit(
+        f"MaaFw 没装成 {expected}（实际：{installed or '无'}）。"
+        "PyPI 上可能还没有与 GUI 同版本的绑定：先确认 https://pypi.org/project/MaaFw/ "
+        "或等绑定发版后再发资源包。"
+    )
+
+
+def prepare_runtime(
+    dest: Path, platform_name: str, requirements: Path, maafw_version: str | None = None
+) -> None:
     """把解释器与依赖装进 dest（会被清空重建）。"""
     if platform_name not in WHEEL_PLATFORMS:
         raise SystemExit(f"不支持的平台：{platform_name}")
@@ -139,7 +208,19 @@ def prepare_runtime(dest: Path, platform_name: str, requirements: Path) -> None:
         _prepare_windows(dest, platform_name)
     else:
         _prepare_macos(dest, platform_name)
-    _install_requirements(dest, platform_name, requirements)
+    pinned_requirements: Path | None = None
+    effective_requirements = requirements
+    if maafw_version:
+        pinned_requirements = _requirements_with_maafw(requirements, maafw_version)
+        effective_requirements = pinned_requirements
+        print(f"MaaFw 版本按 GUI 对齐：{maafw_version}")
+    try:
+        _install_requirements(dest, platform_name, effective_requirements)
+    finally:
+        if pinned_requirements is not None:
+            pinned_requirements.unlink(missing_ok=True)
+    if maafw_version:
+        _verify_maafw_version(dest, platform_name, maafw_version)
 
     executable = dest / interpreter_relpath(platform_name)
     if not executable.exists():
@@ -284,12 +365,28 @@ def main() -> int:
     parser.add_argument("--dest", default="install/agent/python", help="解释器落盘位置")
     parser.add_argument("--platform", default=None, help="目标平台，默认读 AGENT_RUNTIME_PLATFORM 或宿主")
     parser.add_argument("--requirements", default="requirements.txt", help="依赖清单")
+    parser.add_argument(
+        "--install-root",
+        default="install",
+        help="GUI 包落盘目录；从它的 runtimes/<rid>/native/ 读 MaaFramework 版本",
+    )
+    parser.add_argument(
+        "--maafw-version",
+        default=None,
+        help="显式指定 MaaFw 版本（默认 MAAFW_VERSION 环境变量，其次从 --install-root 读）",
+    )
     args = parser.parse_args()
 
     platform_name = normalize_platform(args.platform) if args.platform else resolve_platform()
     if platform_name is None:
         raise SystemExit(f"不认识的目标平台：{args.platform}")
-    prepare_runtime(Path(args.dest), platform_name, Path(args.requirements))
+
+    maafw_version = (args.maafw_version or os.environ.get("MAAFW_VERSION", "")).strip() or None
+    if maafw_version is None:
+        maafw_version = detect_maafw_version(Path(args.install_root))
+        if maafw_version is None:
+            print("没读到 GUI 的 MaaFramework 版本，沿用 requirements.txt 里钉的版本")
+    prepare_runtime(Path(args.dest), platform_name, Path(args.requirements), maafw_version=maafw_version)
     return 0
 
 
