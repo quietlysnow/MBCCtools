@@ -1,3 +1,25 @@
+## 1.5.3 (2026-12-13)
+
+### ✨ 新增
+
+- 新增「暗域自动重开」任务（官服，`暗域自动重开.json` 97 节点）：导航进暗域，三处情报各打 4 次，增益按编号卡成对选满，三类开战弹窗统一识别；agent 新增 AnyuMondayGate / AnyuWeeklyGate / AnyuClaimGate / AnyuMarkRun 四个自定义动作，运行记录写 `config/anyu_weekly.json`；interface 增加「运行门闩」选项（一期一次 / 每次都跑）@jie200598
+- 新增「助手待办（官服试验）」任务：`助手待办.json` / `助手快捷领取.json` / `助手扩展事务.json`，按夜莺助手列出的已适配待办逐条处理；option「助手体力处理」默认保留体力 @murongshan
+
+### 🐛 Bug修复
+
+- 领取体力：给「返回按钮」补 post_wait_freezes（30 → 500ms、间隔 300ms），「管理局入口」等画面静止后再判体力，修复慢机过场淡入被误判后跳个人名片、与主菜单反复互开的问题 @quietlysnow
+- 暗域自动重开：行动开始 timeout 8000 → 30000、打开队伍 6000 → 10000，on_error 重试打开队伍 / 作战开始；新增「暗域_兜底返回」连按 3 次返回键退回主菜单，门闩改按 ISO 周判定 @jie200598
+- 暗域自动重开：AnyuMarkRun 补写 last_run_ts / last_run，与门闩读取的键对齐；写盘失败只记日志，不影响任务 @quietlysnow
+- 暗域自动重开：期数 OCR 的 roi 放宽，避免「第 N 期」被框掉 @jie200598
+- 秘盟兑换：新增采购办 / 玩法兑换 / 秘盟兑换三个入口节点与侧栏上滑，入口超时 8s；已在兑换页时直接开跑 @quietlysnow
+- 破碎防线：调整 max_hit 与滑动坐标，补充非周一、奖励与预览分支 @quietlysnow
+
+### 🔧 优化
+
+- 新增 CONTRIBUTING.md 贡献指南与 tools/recognition_probe.py 离线识别工具 @quietlysnow
+- 文档：本地 MaaFW 文档副本取消跟踪，协议链接改指官网；问题反馈模板去掉日志面板导出与 config 附件提示 @quietlysnow
+- 删除已失效的 `global/pipeline/破碎防线.json` overlay，交回 base 接管 @quietlysnow
+
 ## 1.5.2 (2026-10-20)
 
 ### ✨ 新增
