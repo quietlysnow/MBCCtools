@@ -553,7 +553,10 @@
         "recognition": {
             "type": "OCR",
             "param": {
-                "expected": ["夜莺助手", "左滑条目删除提示"],
+                "expected": [
+                    "夜莺助手",
+                    "左滑条目删除提示"
+                ],
                 "roi": [950, 125, 290, 510]
             }
         },
@@ -586,5 +589,46 @@
             "Node.Action.Succeeded": "通用关闭弹窗"
         },
         "post_wait_freezes": 500
+    },
+    "网络异常提示": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "无法连接网络",
+                    "無法連接網絡",
+                    "请检查网络设置",
+                    "請檢查網絡設置"
+                ],
+                "roi": [
+                    260,
+                    290,
+                    780,
+                    200
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    836,
+                    497,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "检测到网络异常弹窗，点确定重试"
+        },
+        "max_hit": 3,
+        "post_delay": 2500,
+        "timeout": 6000
+    },
+    "日常_本次跳过": {
+        "focus": {
+            "Node.Recognition.Succeeded": "当前无需执行，跳过本次任务"
+        }
     }
 }

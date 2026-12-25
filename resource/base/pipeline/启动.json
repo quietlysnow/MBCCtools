@@ -1,15 +1,19 @@
 {
     "登录前处理": {
-        "timeout": 90000,
+        "timeout": 60000,
         "next": [
+            "[JumpBack]网络异常提示",
             "[JumpBack]安装包检查中",
+            "[JumpBack]关闭系统公告",
             "登录",
             "[JumpBack]关闭公告",
             "[JumpBack]通用关闭弹窗"
         ],
         "on_error": [
             "登录前异常处理"
-        ]
+        ],
+        "max_hit": 3,
+        "rate_limit": 200
     },
     "关闭公告": {
         "recognition": {
@@ -59,8 +63,9 @@
         ]
     },
     "登录后处理": {
-        "timeout": 15000,
+        "timeout": 60000,
         "next": [
+            "[JumpBack]网络异常提示",
             "[JumpBack]情绪检测",
             "[JumpBack]禁闭者生日",
             "[JumpBack]月卡提示 - 取消",
@@ -70,19 +75,33 @@
             "[JumpBack]一般弹窗",
             "[JumpBack]通用关闭弹窗",
             "首页"
-        ]
+        ],
+        "rate_limit": 200,
+        "max_hit": 4,
+        "on_error": [
+            "登录后处理"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "登录后：等界面，认到哪个处理哪个"
+        }
     },
     "情绪检测": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    885,
-                    105,
-                    187,
-                    61
+                    540,
+                    100,
+                    560,
+                    120
                 ],
-                "expected": "检测"
+                "expected": [
+                    "情绪检测",
+                    "情緒檢測",
+                    "开始检测",
+                    "開始檢測",
+                    "检测"
+                ]
             }
         },
         "action": {
@@ -110,12 +129,17 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    619,
-                    372,
-                    123,
-                    67
+                    520,
+                    320,
+                    260,
+                    140
                 ],
-                "expected": "检测完成"
+                "expected": [
+                    "检测完成",
+                    "檢測完成",
+                    "今日无事",
+                    "今日無事"
+                ]
             }
         },
         "action": {
@@ -132,7 +156,11 @@
         "focus": {
             "Node.Action.Succeeded": "情绪检测完成"
         },
-        "post_wait_freezes": 3000
+        "post_delay": 1500,
+        "post_wait_freezes": {
+            "time": 800,
+            "timeout": 3000
+        }
     },
     "前往补测": {
         "recognition": {
@@ -307,7 +335,11 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 3000,
+        "post_delay": 1000,
+        "post_wait_freezes": {
+            "time": 600,
+            "timeout": 2500
+        },
         "focus": {
             "Node.Action.Succeeded": "关闭一般弹窗"
         }
@@ -327,9 +359,11 @@
                 ]
             }
         },
-        "pre_delay": 2000,
-        "timeout": 3000,
+        "pre_delay": 500,
+        "timeout": 4000,
         "next": [
+            "[JumpBack]一般弹窗",
+            "[JumpBack]通用关闭弹窗",
             "首页检查2"
         ],
         "on_error": [
@@ -338,23 +372,29 @@
     },
     "首页检查2": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
-                "roi": [
-                    269,
-                    465,
-                    92,
-                    137
+                "expected": [
+                    "整备中心",
+                    "整備中心",
+                    "危机管理",
+                    "危機管理"
                 ],
-                "template": [
-                    "首页2.png"
+                "roi": [
+                    860,
+                    615,
+                    260,
+                    70
                 ]
             }
         },
-        "timeout": 3000,
+        "action": {
+            "type": "DoNothing"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "确认到首页"
-        }
+        },
+        "timeout": 3000
     },
     "登录_异常处理": {
         "recognition": {
@@ -400,6 +440,38 @@
         },
         "post_delay": 1000
     },
+    "关闭系统公告": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    140,
+                    120,
+                    1020,
+                    95
+                ],
+                "expected": [
+                    "系统公告",
+                    "活动公告"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    40,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "focus": {
+            "Node.Action.Succeeded": "关闭系统公告"
+        }
+    },
     "登录前异常处理": {
         "timeout": 30000,
         "next": [
@@ -425,6 +497,7 @@
         },
         "post_delay": 5000,
         "next": [
+            "[JumpBack]网络异常提示",
             "登录前处理"
         ]
     },

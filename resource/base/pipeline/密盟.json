@@ -10,6 +10,7 @@
         },
         "timeout": 3500,
         "next": [
+            "[JumpBack]网络异常提示",
             "密盟入口",
             "[JumpBack]整备中心",
             "[JumpBack]主菜单",

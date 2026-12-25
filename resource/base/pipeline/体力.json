@@ -1,132 +1,423 @@
 {
     "体力": {
         "next": [
-            "开始领取体力",
-            "开始领取体力2",
+            "[JumpBack]网络异常提示",
+            "体力_已在管理局房间",
             "[JumpBack]管理局入口",
             "[JumpBack]危机管理2",
             "[JumpBack]危机管理",
-            "[JumpBack]返回按钮",
-            "[JumpBack]主菜单"
+            "[JumpBack]返回按钮"
+        ],
+        "timeout": 60000,
+        "focus": {
+            "Node.Recognition.Succeeded": "开始领取体力"
+        }
+    },
+    "体力_已在管理局房间": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    60,
+                    120,
+                    1160,
+                    560
+                ],
+                "expected": [
+                    "档案室",
+                    "檔案室",
+                    "派遣",
+                    "留影",
+                    "人格色谱",
+                    "人格色譜",
+                    "梦境",
+                    "夢境",
+                    "审查",
+                    "審查"
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "max_hit": 2,
+        "timeout": 6000,
+        "focus": {
+            "Node.Recognition.Succeeded": "已进入管理局房间"
+        },
+        "next": [
+            "体力_识别补给弹窗",
+            "体力_点击墙上体力装置",
+            "开始领取体力",
+            "开始领取体力2",
+            "开始领取体力3",
+            "体力_房间内无可领奖励"
+        ]
+    },
+    "体力_点击墙上体力装置": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    60,
+                    240,
+                    260,
+                    240
+                ],
+                "template": [
+                    "黄点.png"
+                ],
+                "threshold": 0.7
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -45,
+                    55,
+                    0,
+                    0
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "点击墙上的体力装置"
+        },
+        "next": [
+            "体力_识别补给弹窗"
+        ],
+        "on_error": [
+            "体力_房间内无可领奖励"
         ]
     },
     "开始领取体力": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
-                "template": "体力.png",
                 "roi": [
                     77,
                     250,
                     193,
                     211
+                ],
+                "template": [
+                    "体力.png"
                 ]
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target": [185,330,1,1]
-            }
+            "type": "Click"
         },
+        "post_delay": 2000,
+        "max_hit": 1,
+        "timeout": 3000,
         "focus": {
-            "Node.Action.Succeeded": "领取体力"
+            "Node.Action.Succeeded": "点击墙上的体力装置"
         },
-        "post_delay": 1000,
         "next": [
-            "识别第一罐体力"
+            "体力_识别补给弹窗"
+        ],
+        "on_error": [
+            "体力_房间内无可领奖励"
         ]
     },
     "开始领取体力2": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
-                "template": "体力2.png",
                 "roi": [
                     77,
                     250,
                     193,
                     211
-                ]
-            }
-        },
-        "post_delay": 1000,
-        "next": [
-            "主菜单"
-        ]
-    },
-    "识别第一罐体力": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": "体力领取按钮.png",
-                "roi": [
-                    555,
-                    221,
-                    516,
-                    186
-                ]
-            }
-        },
-        "action": {
-            "type": "DoNothing"
-        },
-        "next": [
-            "领取第一罐体力"
-        ],
-        "on_error": [
-            "领取第二罐体力"
-        ],
-        "timeout": 3000
-    },
-    "领取第一罐体力": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": "体力领取按钮.png",
-                "roi": [
-                    555,
-                    221,
-                    516,
-                    186
+                ],
+                "template": [
+                    "体力2.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 2000,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "点击墙上的体力装置"
+        },
+        "next": [
+            "体力_识别补给弹窗"
+        ],
+        "on_error": [
+            "体力_房间内无可领奖励"
+        ]
+    },
+    "开始领取体力3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    77,
+                    250,
+                    193,
+                    211
+                ],
+                "template": [
+                    "体力3.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "点击墙上的体力装置"
+        },
+        "next": [
+            "体力_识别补给弹窗"
+        ],
+        "on_error": [
+            "体力_房间内无可领奖励"
+        ]
+    },
+    "体力_识别补给弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    555,
+                    221,
+                    518,
+                    390
+                ],
+                "template": [
+                    "体力领取按钮.png"
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "timeout": 3000,
+        "focus": {
+            "Node.Recognition.Succeeded": "发现体力补给弹窗"
+        },
+        "next": [
+            "领取第一罐体力",
+            "领取第二罐体力"
+        ],
+        "on_error": [
+            "体力_房间内无可领奖励"
+        ]
+    },
+    "领取第一罐体力": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    555,
+                    221,
+                    516,
+                    186
+                ],
+                "template": [
+                    "体力领取按钮.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "max_hit": 1,
+        "timeout": 3000,
         "focus": {
             "Node.Action.Succeeded": "领取第一罐体力"
         },
-        "post_delay": 1000,
         "next": [
-            "领取第二罐体力",
-            "[JumpBack]关闭界面"
+            "体力_关闭获得物资1"
+        ],
+        "on_error": [
+            "领取第二罐体力"
+        ]
+    },
+    "体力_关闭获得物资1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "获取物资.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1208,
+                    366,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "关闭获得物资弹窗"
+        },
+        "next": [
+            "领取第二罐体力"
+        ],
+        "on_error": [
+            "领取第二罐体力"
         ]
     },
     "领取第二罐体力": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
-                "template": "体力领取按钮.png",
                 "roi": [
                     555,
                     427,
                     518,
                     182
+                ],
+                "template": [
+                    "体力领取按钮.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 1500,
+        "max_hit": 1,
+        "timeout": 3000,
         "focus": {
             "Node.Action.Succeeded": "领取第二罐体力"
         },
         "next": [
-            "主菜单",
-            "[JumpBack]关闭界面",
-            "[JumpBack]侧边点击"
+            "体力_关闭获得物资2"
+        ],
+        "on_error": [
+            "体力_领完退出"
         ]
+    },
+    "体力_关闭获得物资2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "获取物资.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1208,
+                    366,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "关闭获得物资弹窗"
+        },
+        "next": [
+            "体力_领完退出"
+        ],
+        "on_error": [
+            "体力_领完退出"
+        ]
+    },
+    "体力_领完退出": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    46,
+                    40,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Action.Succeeded": "体力领取完成，退出管理局"
+        },
+        "next": [
+            "体力_结束"
+        ],
+        "on_error": [
+            "体力_结束"
+        ]
+    },
+    "体力_房间内无可领奖励": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    60,
+                    120,
+                    1160,
+                    560
+                ],
+                "expected": [
+                    "档案室",
+                    "檔案室",
+                    "派遣",
+                    "留影",
+                    "人格色谱",
+                    "人格色譜",
+                    "梦境",
+                    "夢境",
+                    "审查",
+                    "審查"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    46,
+                    40,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "max_hit": 1,
+        "timeout": 3000,
+        "focus": {
+            "Node.Recognition.Succeeded": "管理局内没有可领体力，退出房间"
+        },
+        "next": [
+            "体力_结束"
+        ],
+        "on_error": [
+            "体力_结束"
+        ]
+    },
+    "体力_结束": {
+        "action": "StopTask",
+        "focus": {
+            "Node.Action.Succeeded": "结束领取体力任务"
+        }
     }
 }
