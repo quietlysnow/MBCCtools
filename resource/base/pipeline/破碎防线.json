@@ -4,6 +4,7 @@
             "Node.Recognition.Succeeded": "开始破碎防线领奖"
         },
         "next": [
+            "[JumpBack]网络异常提示",
             "破碎防线_奖励预览已打开",
             "暗域主界面已就绪",
             "内海_找破碎防线",
@@ -11,7 +12,8 @@
             "破碎防线_进狄斯",
             "破碎防线_进危机管理",
             "[JumpBack]返回按钮",
-            "[JumpBack]主菜单"
+            "[JumpBack]主菜单",
+            "破碎防线_兜底返回"
         ],
         "timeout": 120000
     },
@@ -270,33 +272,6 @@
             "点击暗域左下角奖励"
         ]
     },
-    "破碎防线_判断非周一": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    205,
-                    182,
-                    170,
-                    50
-                ],
-                "expected": [
-                    "[1-5]\\s*天|[1-5]\\s*[dD]"
-                ]
-            }
-        },
-        "action": {
-            "type": "DoNothing"
-        },
-        "focus": {
-            "Node.Recognition.Succeeded": "本周不是周一（奖励已领过），跳过破碎防线"
-        },
-        "max_hit": 1,
-        "timeout": 5000,
-        "next": [
-            "破碎防线_非周一退出"
-        ]
-    },
     "破碎防线_非周一退出": {
         "next": [
             "主菜单"
@@ -401,9 +376,10 @@
         },
         "post_delay": 1200,
         "max_hit": 1,
-        "timeout": 5000,
+        "timeout": 4000,
         "next": [
-            "一键领取暗域本期奖励"
+            "一键领取暗域本期奖励",
+            "点击暗域关卡奖励"
         ],
         "on_error": [
             "点击暗域关卡奖励"
@@ -553,7 +529,8 @@
         "max_hit": 1,
         "timeout": 4000,
         "next": [
-            "一键领取关卡奖励1"
+            "一键领取关卡奖励1",
+            "破碎防线_点击第二个关卡奖励"
         ],
         "on_error": [
             "破碎防线_点击第二个关卡奖励"
@@ -663,7 +640,8 @@
         "max_hit": 1,
         "timeout": 4000,
         "next": [
-            "一键领取关卡奖励2"
+            "一键领取关卡奖励2",
+            "破碎防线_点击第三个关卡奖励"
         ],
         "on_error": [
             "破碎防线_点击第三个关卡奖励"
@@ -773,7 +751,8 @@
         "max_hit": 1,
         "timeout": 4000,
         "next": [
-            "一键领取关卡奖励3"
+            "一键领取关卡奖励3",
+            "破碎防线_关闭奖励预览"
         ],
         "on_error": [
             "破碎防线_关闭奖励预览"
@@ -887,13 +866,18 @@
         },
         "post_delay": 1500,
         "max_hit": 1,
-        "timeout": 5000,
+        "timeout": 4000,
         "next": [
-            "破碎防线_预览未关闭",
+            "破碎防线_确认已关闭",
+            "破碎防线_记录领奖",
+            "破碎防线_按返回键"
+        ],
+        "on_error": [
+            "破碎防线_按返回键",
             "主菜单"
         ]
     },
-    "破碎防线_预览未关闭": {
+    "破碎防线_确认已关闭": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -912,17 +896,23 @@
             }
         },
         "action": {
-            "type": "DoNothing"
+            "type": "ClickKey",
+            "param": {
+                "key": 4
+            }
         },
         "focus": {
             "Node.Recognition.Succeeded": "奖励预览仍然打开，改用返回键"
         },
+        "post_delay": 1500,
         "max_hit": 1,
         "timeout": 3000,
         "next": [
+            "破碎防线_记录领奖",
             "破碎防线_按返回键"
         ],
         "on_error": [
+            "破碎防线_按返回键",
             "主菜单"
         ]
     },
@@ -934,13 +924,133 @@
             }
         },
         "focus": {
-            "Node.Action.Succeeded": "按返回键关闭奖励预览"
+            "Node.Action.Succeeded": "按返回键离开暗域"
         },
         "post_delay": 1500,
         "max_hit": 1,
         "timeout": 4000,
         "next": [
-            "主菜单"
+            "[JumpBack]主菜单",
+            "结束任务"
+        ]
+    },
+    "第一个boss奖励": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {
+                "roi": [
+                    208,
+                    385,
+                    179,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    253,
+                    402,
+                    18,
+                    16
+                ]
+            }
+        },
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "一键领取暗域关卡奖励"
+        ]
+    },
+    "第二个boss奖励": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {
+                "roi": [
+                    206,
+                    448,
+                    179,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    249,
+                    463,
+                    19,
+                    18
+                ]
+            }
+        },
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "一键领取暗域关卡奖励"
+        ]
+    },
+    "第三个boss奖励": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {
+                "roi": [
+                    204,
+                    515,
+                    179,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    249,
+                    528,
+                    19,
+                    14
+                ]
+            }
+        },
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "一键领取暗域关卡奖励"
+        ]
+    },
+    "一键领取暗域关卡奖励": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    891,
+                    611,
+                    206,
+                    76
+                ],
+                "template": [
+                    "一键领取.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    963,
+                    639,
+                    60,
+                    24
+                ]
+            }
+        },
+        "post_wait_freezes": 5000,
+        "timeout": 3000,
+        "next": [
+            "关闭界面"
         ]
     },
     "破碎防线_向右拖1": {
@@ -1242,6 +1352,218 @@
             "主菜单"
         ]
     },
+    "破碎防线_向右拖7": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "极限挑战",
+                    "極限挑戰",
+                    "数据间隙",
+                    "數據間隙",
+                    "破碎防线",
+                    "破碎防線",
+                    "无尽梦魇",
+                    "無盡夢魘",
+                    "潮间勘探",
+                    "潮間勘探",
+                    "浊暗之阱",
+                    "濁暗之阱"
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1020,
+                    430,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        540,
+                        430
+                    ]
+                ],
+                "duration": 800
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "内海地图：向右移动第 7 次"
+        },
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "破碎防线入口",
+            "破碎防线_向右拖8"
+        ]
+    },
+    "破碎防线_向右拖8": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "极限挑战",
+                    "極限挑戰",
+                    "数据间隙",
+                    "數據間隙",
+                    "破碎防线",
+                    "破碎防線",
+                    "无尽梦魇",
+                    "無盡夢魘",
+                    "潮间勘探",
+                    "潮間勘探",
+                    "浊暗之阱",
+                    "濁暗之阱"
+                ]
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1020,
+                    430,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        540,
+                        430
+                    ]
+                ],
+                "duration": 800
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "内海地图：向右移动第 8 次"
+        },
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "破碎防线入口",
+            "主菜单"
+        ]
+    },
+    "破碎防线_记录领奖": {
+        "enabled": false,
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DailySchedule",
+                "custom_action_param": {
+                    "kind": "claim",
+                    "mark": true
+                }
+            }
+        },
+        "next": [
+            "破碎防线_按返回键"
+        ],
+        "on_error": [
+            "破碎防线_按返回键"
+        ],
+        "max_hit": 1
+    },
+    "破碎防线_兜底返回": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    1280,
+                    720
+                ]
+            }
+        },
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": 4
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "界面卡住了，连按返回键退回"
+        },
+        "max_hit": 3,
+        "post_delay": 800,
+        "timeout": 8000,
+        "next": [
+            "破碎防线_奖励预览已打开",
+            "暗域主界面已就绪",
+            "内海_找破碎防线",
+            "内海入口-破碎防线",
+            "破碎防线_进狄斯",
+            "破碎防线_进危机管理",
+            "[JumpBack]主菜单"
+        ]
+    },
+    "破碎防线_判断非周一": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    205,
+                    182,
+                    170,
+                    50
+                ],
+                "expected": [
+                    "[1-5]\\s*天|[1-5]\\s*[dD]"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "本周不是周一（奖励已领过），跳过破碎防线"
+        },
+        "max_hit": 1,
+        "timeout": 5000,
+        "next": [
+            "破碎防线_非周一退出"
+        ]
+    },
+    "破碎防线_预览未关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    400,
+                    160,
+                    400,
+                    40
+                ],
+                "expected": [
+                    "任务达成",
+                    "任務達成",
+                    "任务奖励",
+                    "任務獎勵"
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing"
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "奖励预览仍然打开，改用返回键"
+        },
+        "max_hit": 1,
+        "timeout": 3000,
+        "next": [
+            "破碎防线_按返回键"
+        ],
+        "on_error": [
+            "主菜单"
+        ]
+    },
     "破碎防线入口_重试": {
         "recognition": {
             "type": "OCR",
@@ -1317,5 +1639,33 @@
         "next": [
             "破碎防线_关闭奖励预览"
         ]
+    },
+    "破碎防线_周一检查": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DailySchedule",
+                "custom_action_param": {
+                    "kind": "claim"
+                }
+            }
+        },
+        "next": [
+            "[JumpBack]网络异常提示",
+            "破碎防线_奖励预览已打开",
+            "暗域主界面已就绪",
+            "内海_找破碎防线",
+            "内海入口-破碎防线",
+            "破碎防线_进狄斯",
+            "破碎防线_进危机管理",
+            "[JumpBack]返回按钮",
+            "[JumpBack]主菜单",
+            "破碎防线_兜底返回"
+        ],
+        "on_error": [
+            "日常_本次跳过"
+        ],
+        "max_hit": 1,
+        "timeout": 120000
     }
 }

@@ -3,7 +3,9 @@
 r"""
 在实例任务队列末尾追加「收工」特殊任务（幂等，可撤销）。
 
-它做什么
+新增 --window scoped 可限定只关闭启动本任务的 MFA 进程，见 README 的双账号说明。
+
+原有 hidden / cmd 模式做什么
 --------
 在队列**最后一项**跑一条命令，顺序做两件事：
 
@@ -230,8 +232,8 @@ def main():
     ap.add_argument("--mfa-exe", default="MFAAvalonia.exe", help="要结束的进程名，默认 MFAAvalonia.exe")
     ap.add_argument("--delay", type=int, default=3, help="关模拟器后等几秒再结束 MFA，默认 3")
     ap.add_argument("--name", default="", help="任务项名字，默认「关闭模拟器并退出」/「关闭模拟器」")
-    ap.add_argument("--window", choices=["hidden", "cmd"], default="hidden",
-                    help="hidden=用 wscript 跑 VBS，全程无窗口（默认）；cmd=直接跑 cmd.exe，会弹黑框")
+    ap.add_argument("--window", choices=["hidden", "cmd", "scoped"], default="hidden",
+                    help="scoped=仅退出父进程 MFA；hidden=用 wscript 跑 VBS，全程无窗口（默认）；cmd=直接跑 cmd.exe，会弹黑框")
     ap.add_argument("--vbs", default="", help="VBS 落地路径，默认 <本脚本目录>\\%s" % VBS_NAME)
     ap.add_argument("--check", action="store_true", help="只预览不写文件")
     ap.add_argument("--remove", action="store_true", help="移除本脚本添加的任务项")
@@ -239,6 +241,13 @@ def main():
     ap.add_argument("--no-backup", action="store_true")
     args = ap.parse_args()
 
+    if not (0 <= args.index <= 2147483647 and 0 <= args.delay <= 86400):
+        ap.error("检查模拟器序号和等待时间（0 至 86400 秒）")
+    if args.window == "scoped" and not args.remove:
+        if not args.instances or "," in args.instances or not args.instances.strip():
+            ap.error("scoped 模式请用 --instances 指定唯一的末尾实例")
+        if args.emulator_only or args.mfa_exe != "MFAAvalonia.exe":
+            ap.error("scoped 模式只适用于 MFAAvalonia.exe 和雷电模拟器")
     cfg_dir = os.path.abspath(args.config_dir)
     inst_dir = os.path.join(cfg_dir, "instances")
     if not os.path.isdir(inst_dir):
@@ -246,6 +255,8 @@ def main():
 
     if args.instances.strip():
         names = [n.strip() for n in args.instances.split(",") if n.strip()]
+        if any(n in (".", "..") or os.path.basename(n) != n for n in names):
+            ap.error("请使用实例 ID，不要填写路径")
         files = [os.path.join(inst_dir, n + ".json") for n in names]
     else:
         files = sorted(os.path.join(inst_dir, f) for f in os.listdir(inst_dir) if f.endswith(".json"))
@@ -293,7 +304,24 @@ def main():
                 if removed:
                     dirty = True
                     actions.append("删除 %s" % ",".join(removed))
-            if args.window == "hidden":
+            if args.window == "scoped":
+                if any(t.get("entry") == "SwitchInstanceAction" and t.get("default_check")
+                       for t in cfg.get("TaskItems", [])):
+                    ap.error("目标实例仍会切换到下一实例，请选择最后一个实例")
+                if any(t.get("name") in TASK_NAMES or t.get("name") == task_name
+                       for t in cfg.get("TaskItems", [])):
+                    ap.error("已有收尾任务，请检查并移除旧任务后再添加")
+                script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "close-daily.ps1")
+                if not os.path.isabs(console) or os.path.basename(console).lower() != "ldconsole.exe":
+                    ap.error("请用 --console 指定 ldconsole.exe 的绝对路径")
+                if not os.path.isfile(console) or not os.path.isfile(script):
+                    ap.error("找不到 ldconsole.exe 或 close-daily.ps1")
+                program = os.path.join(os.environ["SystemRoot"], "System32", "WindowsPowerShell",
+                                       "v1.0", "powershell.exe")
+                arguments = ('-NoProfile -NonInteractive -WindowStyle Hidden -File "%s" '
+                             '-Console "%s" -Index %d -Delay %d' % (script, console, args.index, args.delay))
+                target = arguments
+            elif args.window == "hidden":
                 write_vbs(vbs_path, console, args.index, args.delay, mfa_exe, dry=args.check)
                 program = resolve_wscript()
                 arguments = '//B //Nologo "%s"' % vbs_path
@@ -303,6 +331,10 @@ def main():
                 arguments = build_arguments(console, args.index, args.delay, mfa_exe)
                 target = arguments
             result = add_item(cfg, task_name, program, arguments)
+            if result == "added" and args.window == "scoped":
+                # 不阻塞 MFA 消息循环，允许 CloseMainWindow 正常处理关闭请求。
+                item = cfg["TaskItems"][-1]["pipeline_override"][ENTRY]
+                item["custom_action_param"]["wait_for_exit"] = False
             if result == "added":
                 dirty = True
                 actions.append("添加 %s -> %s" % (task_name, target))

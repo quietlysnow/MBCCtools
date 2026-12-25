@@ -19,6 +19,7 @@
         },
         "timeout": 20000,
         "next": [
+            "[JumpBack]网络异常提示",
             "暗域_周一门闩",
             "暗域_兜底返回"
         ]
@@ -473,8 +474,8 @@
             }
         },
         "focus": {
-            "Node.Action.Succeeded": "门闩：本期还没跑，开跑",
-            "Node.Action.Failed": "门闩：本期已经跑过，跳过"
+            "Node.Action.Succeeded": "门闩：本周还没跑，开跑",
+            "Node.Action.Failed": "门闩：本周已经跑过，跳过"
         },
         "max_hit": 1,
         "timeout": 15000,
@@ -501,7 +502,7 @@
             "type": "DoNothing"
         },
         "focus": {
-            "Node.Recognition.Succeeded": "本期已跑过，直接退出暗域"
+            "Node.Recognition.Succeeded": "本周已跑过，直接退出暗域"
         },
         "next": [
             "暗域_返回键"
@@ -3441,19 +3442,21 @@
             }
         },
         "focus": {
-            "Node.Action.Succeeded": "入口门闩：本期还没跑，进场",
-            "Node.Action.Failed": "入口门闩：本期已经跑过，不进场"
+            "Node.Action.Succeeded": "入口门闩：本周还没跑，进场",
+            "Node.Action.Failed": "入口门闩：本周已经跑过，不进场"
         },
         "max_hit": 1,
         "timeout": 15000,
         "next": [
+            "暗域_主界面",
             "暗域_找暗域",
             "暗域_内海入口",
             "暗域_进狄斯",
             "暗域_进危机管理",
             "暗域_破碎防线入口",
             "[JumpBack]返回按钮",
-            "[JumpBack]主菜单"
+            "[JumpBack]主菜单",
+            "暗域_兜底返回"
         ],
         "on_error": [
             "暗域_入口跳过"
@@ -3475,7 +3478,7 @@
             "type": "DoNothing"
         },
         "focus": {
-            "Node.Recognition.Succeeded": "本期已跑过，任务正常收尾"
+            "Node.Recognition.Succeeded": "本周已跑过，任务正常收尾"
         },
         "max_hit": 1
     },
@@ -3505,15 +3508,7 @@
         "max_hit": 1,
         "timeout": 15000,
         "next": [
-            "暗域_主界面",
-            "暗域_入口门闩",
-            "暗域_找暗域",
-            "暗域_内海入口",
-            "暗域_进狄斯",
-            "暗域_进危机管理",
-            "暗域_破碎防线入口",
-            "[JumpBack]返回按钮",
-            "[JumpBack]主菜单"
+            "暗域_入口门闩"
         ],
         "on_error": [
             "暗域_入口跳过"
@@ -3552,5 +3547,75 @@
             "暗域_破碎防线入口",
             "[JumpBack]主菜单"
         ]
+    },
+    "暗域_进场前核对期数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AnyuPeriodGate",
+                "custom_action_param": {
+                    "read_period": false
+                }
+            }
+        },
+        "next": [
+            "暗域_主界面",
+            "暗域_找暗域",
+            "暗域_内海入口",
+            "暗域_进狄斯",
+            "暗域_进危机管理",
+            "暗域_破碎防线入口",
+            "[JumpBack]返回按钮",
+            "[JumpBack]主菜单",
+            "暗域_兜底返回"
+        ],
+        "on_error": [
+            "日常_本次跳过"
+        ],
+        "timeout": 15000,
+        "max_hit": 1
+    },
+    "暗域_进场后核对期数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AnyuPeriodGate",
+                "custom_action_param": {
+                    "read_period": true
+                }
+            }
+        },
+        "next": [
+            "暗域_情报1_点卡片"
+        ],
+        "on_error": [
+            "暗域_按期跳过"
+        ],
+        "max_hit": 1,
+        "timeout": 15000
+    },
+    "暗域_按期跳过": {
+        "focus": {
+            "Node.Recognition.Succeeded": "本期已完成或期数无法确认，退出暗域"
+        },
+        "next": [
+            "暗域_返回键"
+        ]
+    },
+    "暗域_记录期数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "AnyuMarkPeriod",
+                "custom_action_param": {}
+            }
+        },
+        "next": [
+            "暗域_返回键"
+        ],
+        "on_error": [
+            "暗域_返回键"
+        ],
+        "max_hit": 1
     }
 }

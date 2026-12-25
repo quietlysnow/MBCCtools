@@ -1234,6 +1234,117 @@ class AnyuMarkRun(CustomAction):
         return True
 
 
+_CN = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def _calendar_period(path, now):
+    """只取有完整起止范围的当前暗域活动。缺失、过期或冲突时交给进场 OCR。"""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        return None
+
+    def parse(value):
+        dt = datetime.datetime.fromisoformat(value)
+        return dt if dt.tzinfo else dt.replace(tzinfo=_CN)
+
+    periods = set()
+    for event in data["items"]:
+        if not isinstance(event, dict):
+            continue
+        name = str(event.get("name", ""))
+        if "暗域" not in name:
+            continue
+        match = re.search(r"(?<!\d)(\d{1,4})\s*期", name)
+        if not match:
+            continue
+        try:
+            start = parse(event.get("start"))
+            end = parse(event.get("end"))
+            if event.get("precision") == "day":
+                end += datetime.timedelta(days=1)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if start <= now < end:
+            periods.add(int(match[1]))
+    return periods.pop() if len(periods) == 1 else None
+
+
+def _schedule_key(kind, today):
+    if kind == "exchange" and today.day == 1:
+        return today.strftime("%Y-%m")
+    if kind == "claim" and today.weekday() == 0:
+        return today.isoformat()
+    return None
+
+
+def _update_instance(path, key, **fields):
+    state = _anyu_load_state(path)
+    state[key] = {**_anyu_item(state, key), **fields}
+    try:
+        _anyu_save_state(path, state)
+    except OSError as exc:
+        _log(f"无法保存实例进度：{exc}")
+        return False
+    return True
+
+
+@AgentServer.custom_action("DailySchedule")
+class DailySchedule(CustomAction):
+    """可选的每月兑换、每周领奖共用同一份实例状态，手动模式不经过这里。"""
+
+    def run(self, context, argv):
+        cfg = _anyu_cfg(argv)
+        path = _anyu_state_path(cfg["state_file"])
+        key = _anyu_instance_key()
+        kind = cfg.get("kind")
+        stamp = _schedule_key(kind, datetime.date.today())
+        if not stamp:
+            return False
+        field = f"last_{kind}_date"
+        if cfg.get("mark"):
+            return _update_instance(path, key, **{field: stamp})
+        return _anyu_item(_anyu_load_state(path), key).get(field) != stamp
+
+
+@AgentServer.custom_action("AnyuPeriodGate")
+class AnyuPeriodGate(CustomAction):
+    """入口可用活动日历跳过进场，进场后以屏幕期数为准。"""
+
+    def run(self, context, argv):
+        cfg = _anyu_cfg(argv)
+        path = _anyu_state_path(cfg["state_file"])
+        key = _anyu_instance_key()
+        item = _anyu_item(_anyu_load_state(path), key)
+        if not cfg.get("read_period", True):
+            period = _calendar_period(_project_root() / "record/活动.json", datetime.datetime.now(_CN))
+            return period is None or period != item.get("last_period")
+
+        period, _ = _anyu_read_period(context, cfg["ocr_node"])
+        if period is None:
+            _log("无法确认暗域期数，跳过自动重开。可手动选择每次都跑。")
+            return False
+        if period == item.get("last_period"):
+            return False
+        # 仅保存待完成期数。中途失败时不消耗本期机会。
+        return _update_instance(path, key, pending_period=period)
+
+
+@AgentServer.custom_action("AnyuMarkPeriod")
+class AnyuMarkPeriod(CustomAction):
+    def run(self, context, argv):
+        cfg = _anyu_cfg(argv)
+        path = _anyu_state_path(cfg["state_file"])
+        key = _anyu_instance_key()
+        period = _anyu_item(_anyu_load_state(path), key).get("pending_period")
+        if period is None:
+            return True
+        return _update_instance(path, key, last_period=period, pending_period=None,
+                                last_period_at=time.strftime("%Y-%m-%d %H:%M"))
+
+
 def main():
     if len(sys.argv) < 2:
         _log("缺少连接标识符。正常应由 UI 按 interface.json 的 agent 段拉起；"
@@ -1245,7 +1356,7 @@ def main():
         _log(f"AgentServer.start_up({identifier!r}) 失败：检查 MaaAgentServer.dll 与 AgentClient 是否在跑")
         return 1
 
-    # 活动数据：与任务无关的后台采集，抓 BWIKI 写 record/活动.json 供界面「活动提醒」页读取。
+    # 活动提醒和可选的暗域期数检查共用本地活动日历。
     # 纯网络采集、不注册任何 Custom 节点，失败也不影响任务（AGENTS.md §2 的分层）。
     try:
         _load_wiki_activity().start_background_refresh(_project_root(), log=_log)
@@ -1259,7 +1370,7 @@ def main():
     except Exception:
         fw = "?"
     _log(f"AgentServer 已启动，identifier={identifier}，解释器={sys.executable}，MaaFw={fw}，"
-         f"已注册 CloseButton / GachaRecordBeginRun / GachaRecordPoolType / GachaRecordPage / "
+         f"已注册 DailySchedule / AnyuPeriodGate / AnyuMarkPeriod / CloseButton / GachaRecordBeginRun / GachaRecordPoolType / GachaRecordPage / "
          f"GachaRecordFirstPage / GachaRecordExport")
     AgentServer.join()
     AgentServer.shut_down()

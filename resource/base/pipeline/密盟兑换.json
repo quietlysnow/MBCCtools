@@ -2,6 +2,7 @@
     "密盟兑换": {
         "timeout": 8000,
         "next": [
+            "[JumpBack]网络异常提示",
             "密盟兑换_确认页面",
             "密盟兑换_采购办入口",
             "密盟兑换_秘盟兑换入口",
@@ -85,6 +86,7 @@
             "密盟兑换_中阶右滑",
             "密盟兑换_去高阶",
             "密盟兑换_高阶右滑",
+            "密盟兑换_记录本月兑换",
             "密盟兑换_结束"
         ]
     },
@@ -622,5 +624,57 @@
         "on_error": [
             "密盟兑换_结束"
         ]
+    },
+    "密盟兑换_月初检查": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DailySchedule",
+                "custom_action_param": {
+                    "kind": "exchange"
+                }
+            }
+        },
+        "next": [
+            "密盟兑换_进入兑换页"
+        ],
+        "on_error": [
+            "日常_本次跳过"
+        ],
+        "max_hit": 1,
+        "timeout": 120000
+    },
+    "密盟兑换_进入兑换页": {
+        "timeout": 8000,
+        "next": [
+            "[JumpBack]网络异常提示",
+            "密盟兑换_确认页面",
+            "密盟兑换_采购办入口",
+            "密盟兑换_秘盟兑换入口",
+            "密盟兑换_玩法兑换入口"
+        ],
+        "on_error": [
+            "密盟兑换_结束"
+        ]
+    },
+    "密盟兑换_记录本月兑换": {
+        "enabled": false,
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DailySchedule",
+                "custom_action_param": {
+                    "kind": "exchange",
+                    "mark": true
+                }
+            }
+        },
+        "next": [
+            "密盟兑换_结束"
+        ],
+        "on_error": [
+            "密盟兑换_结束"
+        ],
+        "max_hit": 1
     }
 }
