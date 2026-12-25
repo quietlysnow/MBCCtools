@@ -121,6 +121,11 @@
                         "title": "任务名",
                         "type": "string"
                     },
+                    "doc": { "type": "string" },
+                    "resource": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                    },
                     "entry": {
                         "title": "任务入口",
                         "type": "string"
@@ -151,6 +156,23 @@
                 ".*": {
                     "type": "object",
                     "properties": {
+                        "type": { "type": "string" },
+                        "inputs": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "object",
+                                "required": ["name"],
+                                "properties": {
+                                    "name": { "type": "string" },
+                                    "label": { "type": "string" },
+                                    "verify": { "type": "string" },
+                                    "pattern_msg": { "type": "string" },
+                                    "pipeline_type": { "type": "string" }
+                                }
+                            }
+                        },
+                        "pipeline_override": { "$ref": "./pipeline.schema.json" },
                         "cases": {
                             "title": "可选项",
                             "type": "array",
@@ -179,9 +201,12 @@
                         }
                     },
                     "additionalProperties": false,
-                    "required": [
-                        "cases"
-                    ]
+                    "if": {
+                        "required": ["type"],
+                        "properties": { "type": { "const": "input" } }
+                    },
+                    "then": { "required": ["inputs", "pipeline_override"] },
+                    "else": { "required": ["cases"] }
                 }
             }
         },
