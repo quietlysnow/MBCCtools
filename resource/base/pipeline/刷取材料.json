@@ -1,11 +1,13 @@
 {
     "刷取材料": {
         "post_wait_freezes": 1000,
-        "timeout": 3000,
+        "timeout": 15000,
         "next": [
-            "进入新城",
+            "[JumpBack]关闭历史模式",
             "[JumpBack]远邦to新城",
             "[JumpBack]里湾to新城",
+            "[JumpBack]新城II切回I",
+            "进入新城",
             "[JumpBack]狄斯",
             "[JumpBack]主菜单"
         ]
@@ -126,7 +128,8 @@
         "focus": {
             "Node.Action.Succeeded": "从右向左滑"
         },
-        "post_wait_freezes": 1000
+        "post_wait_freezes": 1000,
+        "max_hit": 3
     },
     "从左向右滑": {
         "action": {
@@ -275,5 +278,77 @@
         "next": [
             "碎金盛宴AB选择"
         ]
+    },
+    "新城II切回I": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "新城II.png",
+                "roi": [
+                    20,
+                    320,
+                    160,
+                    90
+                ],
+                "threshold": 0.97
+            }
+        },
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    63,
+                    356,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        60,
+                        461,
+                        1,
+                        1
+                    ]
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "新城II切回I"
+        },
+        "post_wait_freezes": 1000,
+        "max_hit": 3,
+        "pre_wait_freezes": 1000
+    },
+    "关闭历史模式": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "历史模式开.png",
+                "roi": [
+                    170,
+                    80,
+                    80,
+                    50
+                ],
+                "threshold": 0.9
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    210,
+                    105,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Succeeded": "关闭历史模式"
+        },
+        "post_wait_freezes": 1000,
+        "max_hit": 2,
+        "pre_wait_freezes": 500
     }
 }
