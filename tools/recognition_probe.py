@@ -13,6 +13,7 @@
 --json 输出完整识别结果。退出码 0 表示识别已完成（含未命中），1 表示运行错误，2 表示参数错误。
 模板在识别前会做解码与尺寸预检：不可解码/无可用模板返回 1，模板大于 ROI 返回 2；
 --json 模式下框架日志出现 ERR 也返回 1（日志兜底）。
+目录模板里混入非图像文件时预检直接判 1 并点名该文件，文本与 --json 模式一致。
 截图与模板不自动缩放；1280x720 为项目识别基准。此工具不连接设备、不执行游戏动作。
 """
 
@@ -41,7 +42,7 @@ TEMPLATE_FORMATS = {"PNG", "JPEG", "BMP", "WEBP", "TIFF"}
 FRAMEWORK_LOG_ERROR_PATTERNS = ("templates or threshold is empty", "templ size is too large")
 
 # 常见图像文件头签名。Pillow 认不出格式时靠它区分「损坏的图像」与「根本不是图像」：
-# 前者（如截断的 PNG）必须报错，后者（目录里的 .txt 等杂文件）才可以跳过。
+# 前者（如截断的 PNG）必须报错，后者（目录里的 .txt 等杂文件）由预检直接报错。
 _IMAGE_SIGNATURES = (
     b"\x89PNG\r\n\x1a\n",  # PNG
     b"\xff\xd8\xff",  # JPEG
@@ -108,7 +109,7 @@ def _cross_check_with_cv2(path: Path) -> None:
 def _decode_template_size(path: Path) -> tuple[int, int] | None:
     """完整解码一张模板并返回 (宽, 高)。
 
-    非图像文件返回 None（目录模板里的杂文件由调用方跳过）；
+    非图像文件返回 None（调用方 validate_templates 直接报错）；
     格式不支持或内容损坏抛 ValueError（退出码 1）。
     """
     try:
@@ -156,14 +157,16 @@ def validate_templates(
     roi: list[int],
     image_size: tuple[int, int],
 ) -> None:
-    """识别前预检全部模板副本：格式/解码错误与无可用模板抛 ValueError（1），
+    """识别前预检全部模板副本：格式/解码错误、无可用模板、目录模板混入非图像文件
+    抛 ValueError（1，目录混非图像文件不再跳过，预检直接判 1），
     模板大于有效 ROI 抛 argparse.ArgumentTypeError（2）。正常模板不抛。"""
     roi_w, roi_h = image_size if roi == [0, 0, 0, 0] else (roi[2], roi[3])
     decodable = 0
     for path in _template_files(resource_root, bundles, Path(template_arg)):
         size = _decode_template_size(path)
         if size is None:
-            continue  # 目录里的非图像杂文件忽略；一张可用图像都没有时下面统一报错
+            # 此前是跳过，导致文本模式返回 0、--json 模式被日志兜底判 1，两模式不一致。
+            raise ValueError(f"模板包含非图像文件：{path}（预检直接判 1）")
         decodable += 1
         if size[0] > roi_w or size[1] > roi_h:
             raise argparse.ArgumentTypeError(
